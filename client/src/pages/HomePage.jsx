@@ -44,7 +44,7 @@ export default function HomePage({ backendMeta }) {
         </div>
 
         <h1 className="hero-title">
-          Intelligent Hiring & Career Growth, <br />
+          Intelligent Hiring & Career Growth,{' '}
           <span className="text-gradient">Powered by Modern AI</span>
         </h1>
 
@@ -80,14 +80,14 @@ export default function HomePage({ backendMeta }) {
         </div>
 
         {/* Live System Health Pill */}
-        <div className="status-pill">
-          <Activity size={16} className={apiStatus === 'connected' ? 'text-emerald' : 'text-muted'} />
+        <div className="status-pill wrap-anywhere">
+          <Activity size={16} className={apiStatus === 'connected' ? 'text-emerald' : 'text-muted'} style={{ flexShrink: 0 }} />
           <span>
             <strong>Backend Node Service:</strong>{' '}
             {backendMeta ? `${backendMeta.platform} (${backendMeta.environment} mode)` : 'Awaiting handshake'}
           </span>
           {backendMeta && (
-            <span className="badge badge-success" style={{ marginLeft: '0.5rem' }}>
+            <span className="badge badge-success">
               Operational
             </span>
           )}
@@ -98,8 +98,8 @@ export default function HomePage({ backendMeta }) {
       <section style={{ margin: '2rem 0' }}>
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <span className="badge badge-primary">Platform Ecosystem</span>
-          <h2 style={{ fontSize: '2rem', marginTop: '0.75rem' }}>Architected for Three Dedicated Audiences</h2>
-          <p className="text-secondary" style={{ marginTop: '0.5rem' }}>
+          <h2 className="heading-section" style={{ marginTop: '0.75rem' }}>Architected for Three Dedicated Audiences</h2>
+          <p className="text-secondary text-lead" style={{ marginTop: '0.5rem' }}>
             Distinct authorization scopes, data models, and personalized interfaces.
           </p>
         </div>
@@ -243,8 +243,8 @@ export default function HomePage({ backendMeta }) {
           <span className="badge badge-primary">
             <Layers size={13} /> Engineering Blueprint
           </span>
-          <h2 style={{ fontSize: '2rem', marginTop: '0.75rem' }}>Multi-Phase Implementation Track</h2>
-          <p className="text-secondary" style={{ marginTop: '0.5rem' }}>
+          <h2 className="heading-section" style={{ marginTop: '0.75rem' }}>Multi-Phase Implementation Track</h2>
+          <p className="text-secondary text-lead" style={{ marginTop: '0.5rem' }}>
             Following strict incremental phase boundaries. Review progress and upcoming milestones below.
           </p>
         </div>

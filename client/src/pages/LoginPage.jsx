@@ -58,11 +58,10 @@ export default function LoginPage() {
       }}
     >
       <div
-        className="card card-glass"
+        className="card card-glass card-pad-lg"
         style={{
           width: '100%',
           maxWidth: '440px',
-          padding: '2.5rem',
           position: 'relative'
         }}
       >
@@ -83,7 +82,7 @@ export default function LoginPage() {
           >
             <Cpu size={26} color="#ffffff" />
           </div>
-          <h2 style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>Welcome Back</h2>
+          <h2 className="heading-card" style={{ fontSize: 'clamp(1.4rem, 3vw, 1.75rem)', marginBottom: '0.35rem' }}>Welcome Back</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
             Access your CareerAI candidate or recruiter workspace
           </p>
@@ -106,7 +105,7 @@ export default function LoginPage() {
             }}
           >
             <AlertCircle size={18} style={{ flexShrink: 0 }} />
-            <span>{displayError}</span>
+            <span className="wrap-anywhere" style={{ minWidth: 0 }}>{displayError}</span>
           </div>
         )}
 
@@ -157,7 +156,7 @@ export default function LoginPage() {
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 className="form-input"
-                style={{ paddingLeft: '2.75rem', paddingRight: '2.75rem' }}
+                style={{ paddingLeft: '2.75rem', paddingRight: '3rem' }}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -166,10 +165,11 @@ export default function LoginPage() {
               />
               <button
                 type="button"
+                className="touch-target"
                 onClick={() => setShowPassword(!showPassword)}
                 style={{
                   position: 'absolute',
-                  right: '0.85rem',
+                  right: '0.25rem',
                   top: '50%',
                   transform: 'translateY(-50%)',
                   background: 'none',
@@ -177,7 +177,8 @@ export default function LoginPage() {
                   color: 'var(--text-muted)',
                   cursor: 'pointer',
                   display: 'flex',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >

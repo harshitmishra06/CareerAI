@@ -208,10 +208,10 @@ export default function ResumeAnalysisPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1.5rem 5rem' }}>
+    <div className="container page-shell">
       {/* Header */}
       <div style={{ marginBottom: '2.5rem' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
+        <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
           <span
             className="badge badge-primary"
             style={{
@@ -239,10 +239,10 @@ export default function ResumeAnalysisPage() {
           </span>
         </div>
 
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="heading-page" style={{ fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
           AI Resume <span className="text-gradient">Analyzer</span>
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '720px', lineHeight: 1.6 }}>
+        <p className="text-lead" style={{ color: 'var(--text-secondary)', maxWidth: '720px' }}>
           Run an on-demand, deep semantic evaluation comparing your uploaded resume against any published job opening.
           Uncover critical skill matches, pinpoint skill gaps, and receive tailored advice.
         </p>
@@ -250,12 +250,11 @@ export default function ResumeAnalysisPage() {
 
       {error && (
         <div
-          className="card card-glass"
+          className="card card-glass card-pad-sm"
           style={{
             borderColor: 'rgba(244, 63, 94, 0.35)',
             background: 'rgba(244, 63, 94, 0.08)',
             color: '#fca5a5',
-            padding: '1rem 1.25rem',
             marginBottom: '2rem',
             display: 'flex',
             alignItems: 'center',
@@ -263,16 +262,16 @@ export default function ResumeAnalysisPage() {
           }}
         >
           <AlertTriangle size={18} style={{ flexShrink: 0 }} />
-          <span>{error}</span>
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{error}</span>
         </div>
       )}
 
       {/* Main Grid: Selector Form + Previous Runs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', gap: '2rem', marginBottom: '3rem' }}>
+      <div className="grid-split-main" style={{ marginBottom: '2.5rem' }}>
         {/* Left Column: Form & Active Match Generator */}
-        <div className="card card-glass" style={{ padding: '2rem' }}>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Zap size={20} color="#a855f7" /> Request AI Match Assessment
+        <div className="card card-glass card-pad-lg min-w-0">
+          <h2 style={{ fontSize: 'clamp(1.15rem, 2vw, 1.35rem)', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Zap size={20} color="#a855f7" style={{ flexShrink: 0 }} /> Request AI Match Assessment
           </h2>
 
           {dataLoading ? (
@@ -310,7 +309,7 @@ export default function ResumeAnalysisPage() {
                   1. Choose Ready Resume
                 </label>
                 <select
-                  className="input"
+                  className="form-input"
                   value={selectedResumeId}
                   onChange={(e) => setSelectedResumeId(e.target.value)}
                   style={{ width: '100%', background: '#090d16', color: '#f8fafc', padding: '0.75rem' }}
@@ -335,7 +334,7 @@ export default function ResumeAnalysisPage() {
                   2. Select Target Published Job
                 </label>
                 <select
-                  className="input"
+                  className="form-input"
                   value={selectedJobId}
                   onChange={(e) => setSelectedJobId(e.target.value)}
                   style={{ width: '100%', background: '#090d16', color: '#f8fafc', padding: '0.75rem' }}
@@ -360,12 +359,12 @@ export default function ResumeAnalysisPage() {
                     marginBottom: '1.75rem'
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>{selectedJob.title}</div>
+                  <div className="flex-between-wrap" style={{ gap: '0.5rem', marginBottom: '0.5rem' }}>
+                    <div className="wrap-anywhere" style={{ fontWeight: 600, fontSize: '0.95rem', minWidth: 0 }}>{selectedJob.title}</div>
                     <Link
                       to={`/jobs/${selectedJob._id}`}
                       target="_blank"
-                      style={{ fontSize: '0.8rem', color: 'var(--primary-400)', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
+                      style={{ fontSize: '0.8rem', color: 'var(--primary-400)', display: 'inline-flex', alignItems: 'center', gap: '0.2rem', flexShrink: 0 }}
                     >
                       View Posting <ExternalLink size={12} />
                     </Link>
@@ -440,10 +439,10 @@ export default function ResumeAnalysisPage() {
         </div>
 
         {/* Right Column: History of Previous Analyses */}
-        <div className="card card-glass" style={{ padding: '2rem', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <TrendingUp size={18} color="#06b6d4" /> Recent AI Evaluations
+        <div className="card card-glass card-pad-lg min-w-0" style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="flex-between-wrap" style={{ gap: '0.5rem', marginBottom: '1.25rem' }}>
+            <h2 style={{ fontSize: 'clamp(1.1rem, 2vw, 1.25rem)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <TrendingUp size={18} color="#06b6d4" style={{ flexShrink: 0 }} /> Recent AI Evaluations
             </h2>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               {previousAnalyses.length} completed
@@ -522,9 +521,8 @@ export default function ResumeAnalysisPage() {
         <div id="analysis-results-section" style={{ scrollMarginTop: '90px' }}>
           {/* Main Card */}
           <div
-            className="card card-glass"
+            className="card card-glass card-pad-lg"
             style={{
-              padding: '2.5rem',
               border: '1px solid rgba(124, 58, 237, 0.35)',
               boxShadow: '0 10px 40px -10px rgba(124, 58, 237, 0.2)'
             }}
@@ -534,23 +532,20 @@ export default function ResumeAnalysisPage() {
               const theme = getScoreTheme(currentAnalysis.matchScore);
               return (
                 <div
+                  className="flex-between-wrap"
                   style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '1.5rem',
-                    paddingBottom: '2rem',
+                    gap: '1.25rem 1.5rem',
+                    paddingBottom: '1.75rem',
                     borderBottom: '1px solid var(--glass-border)',
-                    marginBottom: '2rem'
+                    marginBottom: '1.75rem'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                  <div className="flex-wrap min-w-0" style={{ alignItems: 'center', gap: '1.25rem', flex: '1 1 240px' }}>
                     {/* Score Circle / Badge */}
                     <div
                       style={{
-                        width: '90px',
-                        height: '90px',
+                        width: '86px',
+                        height: '86px',
                         borderRadius: '50%',
                         background: theme.bg,
                         border: `3px solid ${theme.color}`,
@@ -562,14 +557,14 @@ export default function ResumeAnalysisPage() {
                         flexShrink: 0
                       }}
                     >
-                      <span style={{ fontSize: '1.85rem', fontWeight: 800, color: theme.color, lineHeight: 1 }}>
+                      <span style={{ fontSize: '1.75rem', fontWeight: 800, color: theme.color, lineHeight: 1 }}>
                         {currentAnalysis.matchScore}
                       </span>
                       <span style={{ fontSize: '0.7rem', color: theme.color, fontWeight: 600 }}>/ 100</span>
                     </div>
 
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                    <div className="min-w-0" style={{ flex: '1 1 180px' }}>
+                      <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
                         <span
                           style={{
                             background: theme.bg,
@@ -588,10 +583,10 @@ export default function ResumeAnalysisPage() {
                           Evaluated {new Date(currentAnalysis.createdAt).toLocaleDateString()}
                         </span>
                       </div>
-                      <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.2rem' }}>
+                      <h2 className="wrap-anywhere" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.5rem)', fontWeight: 700, color: '#f8fafc', marginBottom: '0.2rem' }}>
                         {currentAnalysis.job?.title || 'Target Job Position'}
                       </h2>
-                      <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                      <div className="wrap-anywhere" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                         {currentAnalysis.job?.company?.name} • Evaluated with resume{' '}
                         <strong style={{ color: '#f8fafc' }}>
                           {currentAnalysis.resume?.originalFileName || 'Uploaded Resume'}
@@ -601,11 +596,11 @@ export default function ResumeAnalysisPage() {
                   </div>
 
                   {/* Top Actions */}
-                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <div className="flex-wrap w-full-mobile" style={{ gap: '0.75rem' }}>
                     {currentAnalysis.job?._id && (
                       <Link
                         to={`/jobs/${currentAnalysis.job._id}/apply`}
-                        className="btn btn-primary"
+                        className="btn btn-primary w-full-mobile"
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.25rem' }}
                       >
                         Apply for Job <ArrowRight size={15} />
@@ -613,7 +608,7 @@ export default function ResumeAnalysisPage() {
                     )}
                     <button
                       type="button"
-                      className="btn btn-secondary"
+                      className="btn btn-secondary w-full-mobile"
                       onClick={handleCopySummary}
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1rem' }}
                       title="Copy analysis summary to clipboard"
@@ -627,16 +622,16 @@ export default function ResumeAnalysisPage() {
             })()}
 
             {/* Executive Summary */}
-            <div style={{ marginBottom: '2.5rem' }}>
+            <div style={{ marginBottom: '2rem' }}>
               <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <FileText size={18} color="var(--primary-400)" /> AI Executive Summary
               </h3>
               <div
+                className="card-pad wrap-anywhere"
                 style={{
                   background: 'rgba(15, 23, 42, 0.6)',
                   border: '1px solid var(--glass-border)',
                   borderRadius: '12px',
-                  padding: '1.25rem 1.5rem',
                   lineHeight: 1.7,
                   color: '#e2e8f0',
                   fontSize: '0.95rem'
@@ -647,14 +642,14 @@ export default function ResumeAnalysisPage() {
             </div>
 
             {/* 2-Column Skill Analysis Grid: Matched Skills vs Missing Skills */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.75rem', marginBottom: '2.5rem' }}>
+            <div className="grid-2" style={{ marginBottom: '2rem' }}>
               {/* Matched Skills */}
               <div
+                className="card-pad"
                 style={{
                   background: 'rgba(16, 185, 129, 0.05)',
                   border: '1px solid rgba(16, 185, 129, 0.25)',
-                  borderRadius: '12px',
-                  padding: '1.5rem'
+                  borderRadius: '12px'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
@@ -698,11 +693,11 @@ export default function ResumeAnalysisPage() {
 
               {/* Missing Skills / Skill Gaps */}
               <div
+                className="card-pad"
                 style={{
                   background: 'rgba(244, 63, 94, 0.05)',
                   border: '1px solid rgba(244, 63, 94, 0.25)',
-                  borderRadius: '12px',
-                  padding: '1.5rem'
+                  borderRadius: '12px'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
@@ -784,7 +779,7 @@ export default function ResumeAnalysisPage() {
                       >
                         {idx + 1}
                       </div>
-                      <div>{rec}</div>
+                      <div className="wrap-anywhere" style={{ minWidth: 0 }}>{rec}</div>
                     </div>
                   ))}
                 </div>

@@ -53,9 +53,45 @@
 
 /* Layout utilities */
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 var(--space-6);
+  padding: 0 var(--space-4);
+}
+
+.container-sm {
+  max-width: 650px;
+}
+
+.container-md {
+  max-width: 880px;
+}
+
+.container-lg {
+  max-width: 1050px;
+}
+
+.page-shell {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--space-6);
+  }
+
+  .page-shell {
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
 }
 
 .flex-center {
@@ -64,8 +100,204 @@
   justify-content: center;
 }
 
-.grid-cols-3 {
+/* Overflow & Flex Protection */
+.min-w-0 {
+  min-width: 0;
+}
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.flex-between-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.stack-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.w-full-mobile {
+  width: 100%;
+}
+
+.sticky-desktop {
+  position: static;
+}
+
+@media (min-width: 640px) {
+  .stack-mobile {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .w-full-mobile {
+    width: auto;
+  }
+}
+
+/* Responsive Grid Utilities (mobile-first, minmax(0, 1fr) safe) */
+.grid-cols-3,
+.cards-auto-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.grid-2,
+.grid-2-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.grid-sidebar,
+.grid-split-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
+  align-items: start;
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.form-grid-2,
+.form-grid-2-weighted,
+.form-grid-3,
+.form-grid-3-weighted {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Prevent direct grid/flex children from forcing horizontal overflow */
+.grid-cols-3 > *,
+.cards-auto-grid > *,
+.grid-2 > *,
+.grid-2-wide > *,
+.grid-sidebar > *,
+.grid-split-main > *,
+.dashboard-stats-grid > *,
+.form-grid-2 > *,
+.form-grid-2-weighted > *,
+.form-grid-3 > *,
+.form-grid-3-weighted > * {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grid-cols-3,
+  .cards-auto-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid-2-weighted {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-cols-3,
+  .cards-auto-grid {
+    gap: var(--space-6);
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .form-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .form-grid-3-weighted {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-cols-3,
+  .cards-auto-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-2-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .grid-sidebar {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--space-10);
+  }
+
+  .grid-split-main {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .sticky-desktop {
+    position: sticky;
+    top: calc(var(--navbar-height) + 18px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Fluid Typography Utilities */
+.heading-page {
+  font-size: var(--text-page-title);
+  line-height: 1.2;
+}
+
+.heading-dashboard {
+  font-size: var(--text-dashboard-title);
+  line-height: 1.2;
+}
+
+.heading-section {
+  font-size: var(--text-section-title);
+  line-height: 1.25;
+}
+
+.heading-card {
+  font-size: var(--text-card-title);
+  line-height: 1.3;
+}
+
+.text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.6;
 }

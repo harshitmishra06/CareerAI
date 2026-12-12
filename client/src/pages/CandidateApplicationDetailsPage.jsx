@@ -175,8 +175,8 @@ export default function CandidateApplicationDetailsPage() {
 
   if (error || !application) {
     return (
-      <div className="container" style={{ maxWidth: '650px', margin: '4rem auto', textAlign: 'center' }}>
-        <div className="card card-glass" style={{ padding: '3rem' }}>
+      <div className="container container-sm page-shell" style={{ textAlign: 'center' }}>
+        <div className="card card-glass card-pad-lg">
           <AlertCircle size={44} color="var(--accent-rose)" style={{ margin: '0 auto 1rem' }} />
           <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>Application Unavailable</h2>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
@@ -194,9 +194,9 @@ export default function CandidateApplicationDetailsPage() {
   const currentStageIdx = getStageIndex(application.status);
 
   return (
-    <div className="container" style={{ maxWidth: '920px', margin: '2.5rem auto', padding: '0 1.5rem' }}>
+    <div className="container container-lg page-shell">
       {/* Top Navigation */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="flex-between-wrap" style={{ marginBottom: '1.75rem' }}>
         <Link
           to="/applications"
           style={{
@@ -266,9 +266,9 @@ export default function CandidateApplicationDetailsPage() {
       )}
 
       {/* Header Overview Card */}
-      <div className="card card-glass" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '1.25rem' }}>
-          <div>
+      <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
+        <div className="flex-between-wrap" style={{ alignItems: 'flex-start', gap: '1.25rem', marginBottom: '1.25rem' }}>
+          <div className="min-w-0" style={{ flex: '1 1 240px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
               {getStatusBadge(application.status)}
               <span className="badge badge-cyan" style={{ textTransform: 'capitalize' }}>
@@ -278,8 +278,8 @@ export default function CandidateApplicationDetailsPage() {
                 {application.job?.employmentType || 'Full-Time'}
               </span>
             </div>
-            <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{application.job?.title}</h1>
-            <p style={{ color: 'var(--accent-cyan)', fontSize: '1.1rem', fontWeight: 600, margin: 0 }}>
+            <h1 className="heading-dashboard wrap-anywhere" style={{ marginBottom: '0.5rem' }}>{application.job?.title}</h1>
+            <p className="wrap-anywhere" style={{ color: 'var(--accent-cyan)', fontSize: '1.1rem', fontWeight: 600, margin: 0 }}>
               {application.job?.company?.name}
             </p>
           </div>
@@ -287,7 +287,7 @@ export default function CandidateApplicationDetailsPage() {
           {!isTerminal && (
             <button
               onClick={() => setShowWithdrawModal(true)}
-              className="btn btn-secondary"
+              className="btn btn-secondary w-full-mobile"
               style={{
                 color: 'var(--accent-rose)',
                 display: 'inline-flex',
@@ -301,17 +301,17 @@ export default function CandidateApplicationDetailsPage() {
           )}
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem', borderTop: '1px solid var(--glass-border)', paddingTop: '1.25rem' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <MapPin size={16} color="var(--primary-400)" />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem', borderTop: '1px solid var(--glass-border)', paddingTop: '1.25rem' }}>
+          <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <MapPin size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
             {application.job?.location || 'Undisclosed'}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <Calendar size={16} color="var(--primary-400)" />
+            <Calendar size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
             Applied on {new Date(application.appliedAt || application.createdAt).toLocaleDateString()}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <Clock size={16} color="var(--primary-400)" />
+            <Clock size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
             Last updated {new Date(application.updatedAt).toLocaleDateString()}
           </span>
         </div>
@@ -319,10 +319,11 @@ export default function CandidateApplicationDetailsPage() {
 
       {/* Progress Timeline (if not rejected or withdrawn) */}
       {!['rejected', 'withdrawn'].includes(application.status) && (
-        <div className="card card-glass" style={{ padding: '2rem', marginBottom: '2rem' }}>
+        <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
           <h3 style={{ fontSize: '1.15rem', marginBottom: '1.5rem' }}>Hiring Review Stages</h3>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>
+          <div style={{ overflowX: 'auto', paddingBottom: '0.25rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', minWidth: '420px' }}>
             {/* Horizontal line */}
             <div
               style={{
@@ -383,6 +384,7 @@ export default function CandidateApplicationDetailsPage() {
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
       )}
@@ -429,7 +431,7 @@ export default function CandidateApplicationDetailsPage() {
       )}
 
       {/* Attached Resume */}
-      <div className="card card-glass" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
+      <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
           <FileText size={20} color="var(--primary-400)" />
           <h2 style={{ fontSize: '1.25rem' }}>Attached Resume</h2>
@@ -437,19 +439,15 @@ export default function CandidateApplicationDetailsPage() {
 
         {application.resume ? (
           <div
+            className="card-pad-sm flex-between-wrap"
             style={{
-              padding: '1.25rem 1.5rem',
               borderRadius: 'var(--radius-md)',
               background: 'rgba(15, 23, 42, 0.5)',
               border: '1px solid var(--glass-border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1rem',
-              flexWrap: 'wrap'
+              gap: '1rem'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <div className="min-w-0" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flex: '1 1 200px' }}>
               <div
                 style={{
                   width: '42px',
@@ -465,8 +463,8 @@ export default function CandidateApplicationDetailsPage() {
               >
                 <FileText size={22} />
               </div>
-              <div>
-                <strong style={{ color: '#f8fafc', fontSize: '0.95rem', display: 'block' }}>
+              <div className="min-w-0">
+                <strong className="wrap-anywhere" style={{ color: '#f8fafc', fontSize: '0.95rem', display: 'block' }}>
                   {application.resume.originalFileName}
                 </strong>
                 <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
@@ -475,11 +473,11 @@ export default function CandidateApplicationDetailsPage() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+            <div className="flex-wrap w-full-mobile" style={{ alignItems: 'center', gap: '0.6rem' }}>
               <button
                 onClick={handleDownloadResume}
                 disabled={downloadingResume}
-                className="btn btn-secondary"
+                className="btn btn-secondary w-full-mobile"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem' }}
               >
                 {downloadingResume ? (
@@ -496,7 +494,7 @@ export default function CandidateApplicationDetailsPage() {
               {application.job?._id && application.resume?._id && (
                 <Link
                   to={`/resume-analysis?jobId=${application.job._id}&resumeId=${application.resume._id}`}
-                  className="btn btn-secondary"
+                  className="btn btn-secondary w-full-mobile"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -521,7 +519,7 @@ export default function CandidateApplicationDetailsPage() {
       </div>
 
       {/* Submitted Cover Letter */}
-      <div className="card card-glass" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
+      <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
           <FileText size={20} color="var(--primary-400)" />
           <h2 style={{ fontSize: '1.25rem' }}>Submitted Cover Letter</h2>
@@ -529,8 +527,8 @@ export default function CandidateApplicationDetailsPage() {
 
         {application.coverLetter ? (
           <div
+            className="card-pad wrap-anywhere"
             style={{
-              padding: '1.5rem',
               borderRadius: 'var(--radius-md)',
               background: 'rgba(15, 23, 42, 0.5)',
               border: '1px solid var(--glass-border)',
@@ -567,8 +565,8 @@ export default function CandidateApplicationDetailsPage() {
             padding: '1rem'
           }}
         >
-          <div className="card card-glass" style={{ maxWidth: '480px', width: '100%', padding: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+          <div className="card card-glass card-pad-lg" style={{ maxWidth: '480px', width: '100%', maxHeight: '90dvh', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
               <div
                 style={{
                   width: '40px',
@@ -578,7 +576,8 @@ export default function CandidateApplicationDetailsPage() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'var(--accent-rose)'
+                  color: 'var(--accent-rose)',
+                  flexShrink: 0
                 }}
               >
                 <ShieldAlert size={20} />
@@ -586,23 +585,23 @@ export default function CandidateApplicationDetailsPage() {
               <h3 style={{ fontSize: '1.25rem' }}>Confirm Application Withdrawal</h3>
             </div>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '1.75rem' }}>
+            <p className="wrap-anywhere" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '1.75rem' }}>
               Are you sure you want to withdraw your application for{' '}
               <strong style={{ color: 'var(--text-primary)' }}>{application.job?.title}</strong>? Once withdrawn, the recruiter will no longer process your profile for this requisition.
             </p>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <div className="flex-wrap" style={{ justifyContent: 'flex-end', gap: '0.75rem' }}>
               <button
                 onClick={() => setShowWithdrawModal(false)}
                 disabled={withdrawing}
-                className="btn btn-secondary"
+                className="btn btn-secondary w-full-mobile"
               >
                 Cancel
               </button>
               <button
                 onClick={handleWithdraw}
                 disabled={withdrawing}
-                className="btn btn-primary"
+                className="btn btn-primary w-full-mobile"
                 style={{
                   background: 'var(--grad-rose, linear-gradient(135deg, #f43f5e 0%, #e11d48 100%))',
                   display: 'flex',

@@ -107,14 +107,14 @@ export default function RecruiterCompanyPage() {
   }
 
   return (
-    <div className="container" style={{ padding: '3rem 1.5rem', maxWidth: '880px' }}>
+    <div className="container container-md page-shell">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '2.5rem' }}>
-        <div>
+      <div className="flex-between-wrap" style={{ alignItems: 'flex-start', marginBottom: '2rem' }}>
+        <div className="min-w-0">
           <span className="badge badge-primary" style={{ marginBottom: '0.5rem' }}>
             Recruiter Workspace
           </span>
-          <h1 style={{ fontSize: '2rem' }}>Company Profile Management</h1>
+          <h1 className="heading-dashboard">Company Profile Management</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
             {company
               ? 'Manage your organization profile, verified branding, and hiring association.'
@@ -123,11 +123,11 @@ export default function RecruiterCompanyPage() {
         </div>
 
         {company && !isEditing && (
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <button onClick={() => setIsEditing(true)} className="btn btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <div className="flex-wrap w-full-mobile" style={{ gap: '0.75rem' }}>
+            <button onClick={() => setIsEditing(true)} className="btn btn-secondary w-full-mobile" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <Edit3 size={15} /> Edit Details
             </button>
-            <Link to="/recruiter/jobs/new" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <Link to="/recruiter/jobs/new" className="btn btn-primary w-full-mobile" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <PlusCircle size={15} /> Create a Job
             </Link>
           </div>
@@ -150,8 +150,8 @@ export default function RecruiterCompanyPage() {
             gap: '0.65rem'
           }}
         >
-          <CheckCircle2 size={18} />
-          <span>{successMsg}</span>
+          <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{successMsg}</span>
         </div>
       )}
 
@@ -171,15 +171,15 @@ export default function RecruiterCompanyPage() {
             gap: '0.65rem'
           }}
         >
-          <AlertCircle size={18} />
-          <span>{error}</span>
+          <AlertCircle size={18} style={{ flexShrink: 0 }} />
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{error}</span>
         </div>
       )}
 
       {/* Company View Card (When Company Exists & Not Editing) */}
       {company && !isEditing ? (
-        <div className="card card-glass" style={{ padding: '2.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid var(--glass-border)' }}>
+        <div className="card card-glass card-pad-lg">
+          <div className="flex-wrap" style={{ alignItems: 'center', gap: '1.25rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid var(--glass-border)' }}>
             <div
               style={{
                 width: '64px',
@@ -190,15 +190,16 @@ export default function RecruiterCompanyPage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#ffffff',
-                boxShadow: '0 4px 15px rgba(124, 58, 237, 0.35)'
+                boxShadow: '0 4px 15px rgba(124, 58, 237, 0.35)',
+                flexShrink: 0
               }}
             >
               <Building2 size={32} />
             </div>
 
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <h2 style={{ fontSize: '1.65rem' }}>{company.name}</h2>
+            <div className="min-w-0" style={{ flex: '1 1 200px' }}>
+              <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.65rem' }}>
+                <h2 className="wrap-anywhere" style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.65rem)' }}>{company.name}</h2>
                 {company.isVerified ? (
                   <span className="badge badge-success">
                     <CheckCircle2 size={12} /> Verified
@@ -209,36 +210,36 @@ export default function RecruiterCompanyPage() {
                   </span>
                 )}
               </div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.2rem' }}>
+              <div className="wrap-anywhere" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.2rem' }}>
                 Slug identifier: <code style={{ color: 'var(--primary-400)' }}>/companies/{company.slug}</code>
               </div>
             </div>
           </div>
 
           {/* Grid Stats */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-            <div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
+            <div className="min-w-0">
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>
                 Industry Sector
               </span>
-              <strong style={{ fontSize: '1rem' }}>{company.industry || 'Not specified'}</strong>
+              <strong className="wrap-anywhere" style={{ fontSize: '1rem' }}>{company.industry || 'Not specified'}</strong>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>
                 Company Size
               </span>
               <strong style={{ fontSize: '1rem' }}>{company.companySize ? `${company.companySize} employees` : 'Not specified'}</strong>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>
                 Headquarters
               </span>
-              <strong style={{ fontSize: '1rem' }}>{company.location || 'Not specified'}</strong>
+              <strong className="wrap-anywhere" style={{ fontSize: '1rem' }}>{company.location || 'Not specified'}</strong>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>
                 Founded Year
               </span>
@@ -256,9 +257,10 @@ export default function RecruiterCompanyPage() {
                 href={company.website.startsWith('http') ? company.website : `https://${company.website}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="wrap-anywhere"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-cyan)' }}
               >
-                {company.website} <Globe size={14} />
+                <span>{company.website}</span> <Globe size={14} style={{ flexShrink: 0 }} />
               </a>
             </div>
           )}
@@ -269,17 +271,17 @@ export default function RecruiterCompanyPage() {
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.4rem' }}>
                 Company Summary
               </span>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '0.925rem' }}>{company.description}</p>
+              <p className="wrap-anywhere" style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '0.925rem' }}>{company.description}</p>
             </div>
           )}
 
           {/* Quick Action Navigation Footer */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '1.5rem', borderTop: '1px solid var(--glass-border)' }}>
+          <div className="flex-between-wrap" style={{ paddingTop: '1.5rem', borderTop: '1px solid var(--glass-border)' }}>
             <Link to="/recruiter/jobs" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary-400)', fontSize: '0.9rem' }}>
               <Briefcase size={15} /> Manage Published Jobs
             </Link>
 
-            <Link to="/recruiter/jobs/new" className="btn btn-primary" style={{ padding: '0.55rem 1.1rem', fontSize: '0.875rem' }}>
+            <Link to="/recruiter/jobs/new" className="btn btn-primary w-full-mobile" style={{ padding: '0.55rem 1.1rem', fontSize: '0.875rem' }}>
               <span>Post New Role</span>
               <ArrowRight size={14} />
             </Link>
@@ -287,7 +289,7 @@ export default function RecruiterCompanyPage() {
         </div>
       ) : (
         /* Company Create / Edit Form */
-        <div className="card card-glass" style={{ padding: '2.5rem' }}>
+        <div className="card card-glass card-pad-lg">
           <h3 style={{ fontSize: '1.35rem', marginBottom: '0.5rem' }}>
             {company ? 'Edit Company Information' : 'Set Up Your Organization'}
           </h3>
@@ -315,7 +317,7 @@ export default function RecruiterCompanyPage() {
             </div>
 
             {/* Industry & Size */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="form-grid-2">
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
                   Industry
@@ -347,7 +349,7 @@ export default function RecruiterCompanyPage() {
             </div>
 
             {/* Location & Founded Year */}
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
+            <div className="form-grid-2-weighted">
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
                   Headquarters Location
@@ -412,13 +414,13 @@ export default function RecruiterCompanyPage() {
             </div>
 
             {/* Action Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
+            <div className="flex-wrap" style={{ justifyContent: 'flex-end', gap: '0.75rem 1rem', marginTop: '1rem' }}>
               {company && (
-                <button type="button" onClick={() => setIsEditing(false)} className="btn btn-secondary">
+                <button type="button" onClick={() => setIsEditing(false)} className="btn btn-secondary w-full-mobile">
                   Cancel
                 </button>
               )}
-              <button type="submit" disabled={submitting} className="btn btn-primary" style={{ padding: '0.75rem 1.5rem' }}>
+              <button type="submit" disabled={submitting} className="btn btn-primary w-full-mobile" style={{ padding: '0.75rem 1.5rem' }}>
                 {submitting ? (
                   <>
                     <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />

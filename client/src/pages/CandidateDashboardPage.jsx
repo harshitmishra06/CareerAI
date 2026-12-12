@@ -78,25 +78,22 @@ export default function CandidateDashboardPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1rem' }}>
+    <div className="container page-shell">
       {/* Welcome & Header */}
       <div
+        className="flex-between-wrap"
         style={{
-          display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'flex-start',
-          flexWrap: 'wrap',
-          gap: '1rem',
           marginBottom: '2rem'
         }}
       >
-        <div>
+        <div className="min-w-0">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
             <span className="badge badge-primary" style={{ fontSize: '0.75rem' }}>
               Candidate Dashboard
             </span>
           </div>
-          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+          <h1 className="heading-dashboard" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
             Welcome back, <span className="text-gradient">{user?.name?.split(' ')[0] || 'Candidate'}</span>
           </h1>
           <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
@@ -105,26 +102,27 @@ export default function CandidateDashboardPage() {
         </div>
 
         {/* Tab switch */}
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div className="flex-wrap w-full-mobile" style={{ gap: '0.5rem' }}>
           <button
             onClick={() => setActiveTab('overview')}
             className={`btn ${activeTab === 'overview' ? 'btn-primary' : 'btn-glass'}`}
-            style={{ fontSize: '0.875rem' }}
+            style={{ fontSize: '0.875rem', flex: '1 1 auto' }}
           >
             Overview
           </button>
           <button
             onClick={() => setActiveTab('analytics')}
             className={`btn ${activeTab === 'analytics' ? 'btn-primary' : 'btn-glass'}`}
-            style={{ fontSize: '0.875rem' }}
+            style={{ fontSize: '0.875rem', flex: '1 1 auto' }}
           >
             <TrendingUp size={15} style={{ marginRight: '0.35rem' }} /> Analytics
           </button>
           <button
             onClick={loadData}
-            className="btn btn-glass"
+            className="btn btn-glass btn-icon"
             style={{ padding: '0.5rem' }}
             title="Refresh Data"
+            aria-label="Refresh Data"
           >
             <RefreshCw size={15} />
           </button>
@@ -134,19 +132,16 @@ export default function CandidateDashboardPage() {
       {/* Error Banner */}
       {error && (
         <div
-          className="card"
+          className="card card-pad-sm flex-between-wrap"
           style={{
             background: 'rgba(239, 68, 68, 0.1)',
             borderColor: 'rgba(239, 68, 68, 0.3)',
             color: '#f87171',
-            padding: '1rem',
             marginBottom: '2rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
+            gap: '0.75rem'
           }}
         >
-          <span>{error}</span>
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{error}</span>
           <button onClick={loadData} className="btn btn-glass" style={{ fontSize: '0.8rem' }}>
             Retry
           </button>
@@ -157,10 +152,8 @@ export default function CandidateDashboardPage() {
       {loading && (
         <div>
           <div
+            className="dashboard-stats-grid"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '1.25rem',
               marginBottom: '2rem'
             }}
           >
@@ -186,10 +179,8 @@ export default function CandidateDashboardPage() {
             <>
               {/* Top Summary Metric Cards */}
               <div
+                className="dashboard-stats-grid"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-                  gap: '1.25rem',
                   marginBottom: '2rem'
                 }}
               >
@@ -272,19 +263,13 @@ export default function CandidateDashboardPage() {
 
               {/* Quick Actions Row */}
               <div
-                className="card"
+                className="card card-pad flex-between-wrap"
                 style={{
-                  padding: '1.25rem 1.5rem',
                   marginBottom: '2rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
                   background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(6, 182, 212, 0.04))'
                 }}
               >
-                <div>
+                <div className="min-w-0">
                   <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     Quick Actions
                   </h3>
@@ -292,17 +277,17 @@ export default function CandidateDashboardPage() {
                     Boost your application conversion rate with AI-powered features.
                   </p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Link to="/jobs" className="btn btn-secondary" style={{ fontSize: '0.85rem' }}>
+                <div className="flex-wrap w-full-mobile" style={{ gap: '0.75rem' }}>
+                  <Link to="/jobs" className="btn btn-secondary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <Briefcase size={14} /> Browse Jobs
                   </Link>
-                  <Link to="/resumes" className="btn btn-secondary" style={{ fontSize: '0.85rem' }}>
+                  <Link to="/resumes" className="btn btn-secondary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <FileText size={14} /> Manage Resumes
                   </Link>
-                  <Link to="/job-matches" className="btn btn-secondary" style={{ fontSize: '0.85rem' }}>
+                  <Link to="/job-matches" className="btn btn-secondary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <Zap size={14} color="#a855f7" /> Job Matches
                   </Link>
-                  <Link to="/resume-analysis" className="btn btn-primary" style={{ fontSize: '0.85rem' }}>
+                  <Link to="/resume-analysis" className="btn btn-primary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <Sparkles size={14} /> AI Analyzer
                   </Link>
                 </div>
@@ -310,20 +295,17 @@ export default function CandidateDashboardPage() {
 
               {/* Two Column Layout: Recent Applications & Top Job Matches */}
               <div
+                className="grid-2-wide"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-                  gap: '1.5rem',
                   marginBottom: '2rem'
                 }}
               >
                 {/* Recent Applications Card */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad">
                   <div
+                    className="flex-between-wrap"
                     style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
+                      gap: '0.5rem',
                       marginBottom: '1.25rem'
                     }}
                   >
@@ -359,10 +341,9 @@ export default function CandidateDashboardPage() {
                         <Link
                           key={app._id}
                           to={`/applications/${app._id}`}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
+                            gap: '0.75rem',
                             padding: '0.85rem 1rem',
                             borderRadius: '8px',
                             background: 'rgba(255, 255, 255, 0.02)',
@@ -371,15 +352,15 @@ export default function CandidateDashboardPage() {
                             transition: 'all 0.2s'
                           }}
                         >
-                          <div>
-                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
+                          <div className="min-w-0" style={{ flex: '1 1 180px' }}>
+                            <div className="wrap-anywhere" style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
                               {app.job?.title || 'Job Posting'}
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                            <div className="wrap-anywhere" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                               {app.job?.company?.name || 'Company'} • {app.job?.location || 'Location'}
                             </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
                             {getStatusBadge(app.status)}
                             <ChevronRight size={14} color="var(--text-muted)" />
                           </div>
@@ -390,12 +371,11 @@ export default function CandidateDashboardPage() {
                 </div>
 
                 {/* Top Job Matches Card */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad">
                   <div
+                    className="flex-between-wrap"
                     style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
+                      gap: '0.5rem',
                       marginBottom: '1.25rem'
                     }}
                   >
@@ -431,10 +411,9 @@ export default function CandidateDashboardPage() {
                         <Link
                           key={m.job._id}
                           to={`/jobs/${m.job._id}`}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
+                            gap: '0.75rem',
                             padding: '0.85rem 1rem',
                             borderRadius: '8px',
                             background: 'rgba(255, 255, 255, 0.02)',
@@ -443,15 +422,15 @@ export default function CandidateDashboardPage() {
                             transition: 'all 0.2s'
                           }}
                         >
-                          <div>
-                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
+                          <div className="min-w-0" style={{ flex: '1 1 180px' }}>
+                            <div className="wrap-anywhere" style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
                               {m.job.title}
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                            <div className="wrap-anywhere" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                               {m.job.company?.name} • {m.job.location} ({m.job.workMode})
                             </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
                             <div
                               style={{
                                 padding: '0.25rem 0.5rem',
@@ -475,24 +454,18 @@ export default function CandidateDashboardPage() {
               </div>
 
               {/* Bottom Cards: Recent Resume & Recent AI Analysis */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                  gap: '1.5rem'
-                }}
-              >
+              <div className="grid-2">
                 {/* Recent Resume */}
-                <div className="card" style={{ padding: '1.25rem 1.5rem' }}>
+                <div className="card card-pad">
                   <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
                     Primary Resume
                   </h4>
                   {dashboard.resumes.recent ? (
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <FileText size={20} color="#10b981" />
-                        <div>
-                          <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                        <FileText size={20} color="#10b981" style={{ flexShrink: 0 }} />
+                        <div className="min-w-0">
+                          <div className="wrap-anywhere" style={{ fontWeight: 600, fontSize: '0.9rem' }}>
                             {dashboard.resumes.recent.originalFileName}
                           </div>
                           <div style={{ fontSize: '0.775rem', color: 'var(--text-muted)' }}>
@@ -518,18 +491,18 @@ export default function CandidateDashboardPage() {
                 </div>
 
                 {/* Recent AI Analysis */}
-                <div className="card" style={{ padding: '1.25rem 1.5rem' }}>
+                <div className="card card-pad">
                   <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
                     Latest AI Resume Analysis
                   </h4>
                   {dashboard.ai.recent ? (
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <div>
-                          <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                      <div className="flex-between-wrap" style={{ gap: '0.75rem' }}>
+                        <div className="min-w-0" style={{ flex: '1 1 160px' }}>
+                          <div className="wrap-anywhere" style={{ fontWeight: 600, fontSize: '0.9rem' }}>
                             {dashboard.ai.recent.job?.title || 'Target Job'}
                           </div>
-                          <div style={{ fontSize: '0.775rem', color: 'var(--text-muted)' }}>
+                          <div className="wrap-anywhere" style={{ fontSize: '0.775rem', color: 'var(--text-muted)' }}>
                             {dashboard.ai.recent.job?.company?.name || 'Company'}
                           </div>
                         </div>
@@ -537,7 +510,8 @@ export default function CandidateDashboardPage() {
                           style={{
                             fontSize: '1.1rem',
                             fontWeight: 800,
-                            color: getScoreColor(dashboard.ai.recent.matchScore)
+                            color: getScoreColor(dashboard.ai.recent.matchScore),
+                            flexShrink: 0
                           }}
                         >
                           {dashboard.ai.recent.matchScore}%
@@ -570,7 +544,7 @@ export default function CandidateDashboardPage() {
           {activeTab === 'analytics' && analytics && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* Application Status Distribution */}
-              <div className="card" style={{ padding: '1.5rem' }}>
+              <div className="card card-pad">
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
                   Applications by Status
                 </h3>
@@ -587,9 +561,9 @@ export default function CandidateDashboardPage() {
                       return (
                         <div key={item.status}>
                           <div
+                            className="flex-between-wrap"
                             style={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
+                              gap: '0.35rem',
                               fontSize: '0.85rem',
                               marginBottom: '0.35rem'
                             }}
@@ -624,15 +598,9 @@ export default function CandidateDashboardPage() {
               </div>
 
               {/* Two Column: Activity Over Time & Score Distribution */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                  gap: '1.5rem'
-                }}
-              >
+              <div className="grid-2">
                 {/* Activity Over Time */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad">
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
                     Application Activity
                   </h3>
@@ -643,9 +611,9 @@ export default function CandidateDashboardPage() {
                       {analytics.applicationsOverTime.map((p) => (
                         <div
                           key={p.period}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
+                            gap: '0.5rem',
                             padding: '0.65rem 0.85rem',
                             borderRadius: '6px',
                             background: 'rgba(255, 255, 255, 0.02)'
@@ -660,7 +628,7 @@ export default function CandidateDashboardPage() {
                 </div>
 
                 {/* Score Distribution */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad">
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
                     AI Match Score Distribution
                   </h3>

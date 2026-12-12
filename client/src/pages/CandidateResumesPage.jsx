@@ -152,26 +152,27 @@ export default function CandidateResumesPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
+    <div className="container container-lg page-shell">
       {/* Header */}
       <div style={{ marginBottom: '2.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
+        <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
           <div
             style={{
               background: 'rgba(99, 102, 241, 0.15)',
               padding: '0.6rem',
               borderRadius: '10px',
               color: '#818cf8',
-              display: 'inline-flex'
+              display: 'inline-flex',
+              flexShrink: 0
             }}
           >
             <FileText size={28} />
           </div>
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, margin: 0, letterSpacing: '-0.025em' }}>
+          <h1 className="heading-dashboard" style={{ fontWeight: 800, margin: 0, letterSpacing: '-0.025em' }}>
             Resume Management
           </h1>
         </div>
-        <p style={{ color: '#94a3b8', fontSize: '1.05rem', margin: 0 }}>
+        <p className="text-lead" style={{ color: '#94a3b8', margin: 0 }}>
           Upload, organize, and manage your CVs for job applications. Set a default resume for seamless 1-click applications.
         </p>
       </div>
@@ -192,7 +193,7 @@ export default function CandidateResumesPage() {
           }}
         >
           <AlertCircle size={20} style={{ flexShrink: 0 }} />
-          <span style={{ fontSize: '0.95rem' }}>{error}</span>
+          <span className="wrap-anywhere" style={{ fontSize: '0.95rem', minWidth: 0 }}>{error}</span>
         </div>
       )}
 
@@ -211,18 +212,17 @@ export default function CandidateResumesPage() {
           }}
         >
           <Check size={20} style={{ flexShrink: 0 }} />
-          <span style={{ fontSize: '0.95rem' }}>{successMsg}</span>
+          <span className="wrap-anywhere" style={{ fontSize: '0.95rem', minWidth: 0 }}>{successMsg}</span>
         </div>
       )}
 
       {/* Upload Box */}
       <div
-        className="card"
+        className="card card-pad"
         style={{
           background: 'rgba(30, 41, 59, 0.65)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           borderRadius: '16px',
-          padding: '1.75rem',
           marginBottom: '2.5rem',
           backdropFilter: 'blur(12px)'
         }}
@@ -236,7 +236,7 @@ export default function CandidateResumesPage() {
             style={{
               border: '2px dashed rgba(99, 102, 241, 0.35)',
               borderRadius: '12px',
-              padding: '2rem 1.5rem',
+              padding: '1.75rem 1rem',
               textAlign: 'center',
               background: 'rgba(15, 23, 42, 0.4)',
               cursor: 'pointer',
@@ -269,7 +269,7 @@ export default function CandidateResumesPage() {
 
             {selectedFile ? (
               <div>
-                <p style={{ margin: '0 0 0.25rem 0', fontWeight: 600, color: '#f1f5f9', fontSize: '1.05rem' }}>
+                <p className="wrap-anywhere" style={{ margin: '0 0 0.25rem 0', fontWeight: 600, color: '#f1f5f9', fontSize: '1.05rem' }}>
                   {selectedFile.name}
                 </p>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: '#94a3b8' }}>
@@ -288,11 +288,11 @@ export default function CandidateResumesPage() {
             )}
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+          <div className="flex-wrap" style={{ justifyContent: 'flex-end', gap: '0.75rem' }}>
             {selectedFile && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-secondary w-full-mobile"
                 onClick={() => {
                   setSelectedFile(null);
                   if (fileInputRef.current) fileInputRef.current.value = '';
@@ -304,7 +304,7 @@ export default function CandidateResumesPage() {
             )}
             <button
               type="submit"
-              className="btn btn-primary"
+              className="btn btn-primary w-full-mobile"
               disabled={!selectedFile || uploading}
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
             >
@@ -326,7 +326,7 @@ export default function CandidateResumesPage() {
 
       {/* Resumes List */}
       <div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+        <div className="flex-between-wrap" style={{ gap: '0.5rem 1rem', marginBottom: '1.25rem' }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0 }}>
             Your Resumes ({resumes.length})
           </h2>
@@ -368,21 +368,16 @@ export default function CandidateResumesPage() {
               return (
                 <div
                   key={resume._id}
-                  className="card"
+                  className="card card-pad flex-between-wrap"
                   style={{
                     background: isDefault ? 'rgba(30, 41, 59, 0.85)' : 'rgba(30, 41, 59, 0.5)',
                     border: isDefault ? '1px solid rgba(99, 102, 241, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: '14px',
-                    padding: '1.25rem 1.5rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1.5rem',
-                    flexWrap: 'wrap',
+                    gap: '1.25rem',
                     transition: 'all 0.2s ease'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '1 1 300px' }}>
+                  <div className="min-w-0" style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', flex: '1 1 240px' }}>
                     <div
                       style={{
                         width: '44px',
@@ -399,14 +394,14 @@ export default function CandidateResumesPage() {
                       <FileText size={22} />
                     </div>
 
-                    <div style={{ minWidth: 0 }}>
+                    <div className="min-w-0">
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
                         <span
+                          className="wrap-anywhere"
                           style={{
                             fontWeight: 600,
                             color: '#f8fafc',
-                            fontSize: '1rem',
-                            wordBreak: 'break-word'
+                            fontSize: '1rem'
                           }}
                         >
                           {resume.originalFileName}
@@ -450,10 +445,10 @@ export default function CandidateResumesPage() {
                       </div>
 
                       <div
+                        className="flex-wrap"
                         style={{
-                          display: 'flex',
                           alignItems: 'center',
-                          gap: '1rem',
+                          gap: '0.45rem 1rem',
                           marginTop: '0.35rem',
                           fontSize: '0.85rem',
                           color: '#94a3b8'
@@ -475,7 +470,7 @@ export default function CandidateResumesPage() {
                   </div>
 
                   {/* Actions */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <div className="flex-wrap w-full-mobile" style={{ alignItems: 'center', gap: '0.6rem' }}>
                     {!isDefault && (
                       <button
                         type="button"
@@ -525,7 +520,7 @@ export default function CandidateResumesPage() {
 
                     <button
                       type="button"
-                      className="btn btn-danger"
+                      className="btn btn-danger btn-icon"
                       onClick={() => handleDelete(resume)}
                       disabled={isLoadingThis}
                       style={{
@@ -539,6 +534,7 @@ export default function CandidateResumesPage() {
                         border: '1px solid rgba(239, 68, 68, 0.25)'
                       }}
                       title="Delete resume (Protected if attached to active applications)"
+                      aria-label={`Delete ${resume.originalFileName}`}
                     >
                       {isLoadingThis ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
                     </button>

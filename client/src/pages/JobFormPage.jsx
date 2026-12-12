@@ -121,7 +121,7 @@ export default function JobFormPage({ isEdit = false }) {
   }
 
   return (
-    <div className="container" style={{ padding: '3rem 1.5rem', maxWidth: '850px' }}>
+    <div className="container container-md page-shell">
       {/* Back Link */}
       <Link
         to="/recruiter/jobs"
@@ -142,7 +142,7 @@ export default function JobFormPage({ isEdit = false }) {
         <span className="badge badge-primary" style={{ marginBottom: '0.5rem' }}>
           {isEdit ? 'Update Existing Posting' : 'Role Publisher'}
         </span>
-        <h1 style={{ fontSize: '2rem' }}>{isEdit ? 'Edit Job Posting' : 'Create New Career Opening'}</h1>
+        <h1 className="heading-dashboard">{isEdit ? 'Edit Job Posting' : 'Create New Career Opening'}</h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem' }}>
           Define the job requirements, target competencies, and compensation details.
         </p>
@@ -151,22 +151,21 @@ export default function JobFormPage({ isEdit = false }) {
       {/* Missing Company Guard Warning */}
       {!company && (
         <div
-          className="card card-glass"
+          className="card card-glass card-pad"
           style={{
-            padding: '1.75rem',
             marginBottom: '2rem',
             borderLeft: '4px solid var(--accent-rose)',
             background: 'rgba(244, 63, 94, 0.08)'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
+          <div className="flex-wrap" style={{ alignItems: 'flex-start', gap: '1rem' }}>
             <Building2 size={24} color="var(--accent-rose)" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div>
+            <div className="min-w-0" style={{ flex: '1 1 220px' }}>
               <h3 style={{ fontSize: '1.1rem', marginBottom: '0.35rem' }}>Company Profile Required</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1rem' }}>
                 You must set up your company profile before creating job postings. Jobs automatically inherit your company's branding and verification status.
               </p>
-              <Link to="/recruiter/company" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
+              <Link to="/recruiter/company" className="btn btn-primary w-full-mobile" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
                 Setup Company Now
               </Link>
             </div>
@@ -190,13 +189,13 @@ export default function JobFormPage({ isEdit = false }) {
             gap: '0.65rem'
           }}
         >
-          <AlertCircle size={18} />
-          <span>{error}</span>
+          <AlertCircle size={18} style={{ flexShrink: 0 }} />
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{error}</span>
         </div>
       )}
 
       {/* Main Job Form Card */}
-      <div className="card card-glass" style={{ padding: '2.5rem' }}>
+      <div className="card card-glass card-pad-lg">
         <form onSubmit={(e) => { e.preventDefault(); handleSubmit(formData.status); }} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {/* Job Title */}
           <div>
@@ -218,7 +217,7 @@ export default function JobFormPage({ isEdit = false }) {
           </div>
 
           {/* Location & Work Mode & Employment Type */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+          <div className="form-grid-3">
             <div>
               <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
                 Location *
@@ -280,7 +279,7 @@ export default function JobFormPage({ isEdit = false }) {
           </div>
 
           {/* Experience Range */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="form-grid-2">
             <div>
               <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
                 Minimum Experience (Years)
@@ -314,7 +313,7 @@ export default function JobFormPage({ isEdit = false }) {
           </div>
 
           {/* Salary Range & Currency */}
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 2fr 1fr', gap: '1rem' }}>
+          <div className="form-grid-3-weighted">
             <div>
               <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
                 Minimum Salary (Annual)
@@ -383,28 +382,24 @@ export default function JobFormPage({ isEdit = false }) {
 
           {/* Submit Actions */}
           <div
+            className="flex-between-wrap"
             style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1rem',
               marginTop: '1rem',
               paddingTop: '1.5rem',
               borderTop: '1px solid var(--glass-border)'
             }}
           >
-            <Link to="/recruiter/jobs" className="btn btn-secondary">
+            <Link to="/recruiter/jobs" className="btn btn-secondary w-full-mobile">
               Cancel
             </Link>
 
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div className="flex-wrap w-full-mobile" style={{ gap: '0.75rem' }}>
               {/* Draft Button */}
               <button
                 type="button"
                 onClick={() => handleSubmit('draft')}
                 disabled={submitting || !company}
-                className="btn btn-secondary"
+                className="btn btn-secondary w-full-mobile"
                 style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}
               >
                 <Save size={15} />
@@ -416,7 +411,7 @@ export default function JobFormPage({ isEdit = false }) {
                 type="button"
                 onClick={() => handleSubmit('published')}
                 disabled={submitting || !company}
-                className="btn btn-primary"
+                className="btn btn-primary w-full-mobile"
                 style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.75rem 1.4rem' }}
               >
                 {submitting ? (

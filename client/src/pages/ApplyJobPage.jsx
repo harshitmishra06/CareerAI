@@ -110,8 +110,8 @@ export default function ApplyJobPage() {
 
   if (jobError || !job) {
     return (
-      <div className="container" style={{ maxWidth: '650px', margin: '4rem auto', textAlign: 'center' }}>
-        <div className="card card-glass" style={{ padding: '3rem' }}>
+      <div className="container container-sm page-shell" style={{ textAlign: 'center' }}>
+        <div className="card card-glass card-pad-lg">
           <AlertCircle size={44} color="var(--accent-rose)" style={{ margin: '0 auto 1rem' }} />
           <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>Unable to Open Application</h2>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
@@ -126,7 +126,7 @@ export default function ApplyJobPage() {
   }
 
   return (
-    <div className="container" style={{ maxWidth: '800px', margin: '2.5rem auto', padding: '0 1rem' }}>
+    <div className="container container-md page-shell">
       {/* Back Link */}
       <Link
         to={`/jobs/${id}`}
@@ -145,7 +145,7 @@ export default function ApplyJobPage() {
 
       {/* Success Confirmation State */}
       {submitSuccess ? (
-        <div className="card card-glass" style={{ padding: '3.5rem 2.5rem', textAlign: 'center' }}>
+        <div className="card card-glass card-pad-xl" style={{ textAlign: 'center' }}>
           <div
             style={{
               width: '64px',
@@ -163,20 +163,20 @@ export default function ApplyJobPage() {
             <CheckCircle2 size={36} />
           </div>
 
-          <h1 style={{ fontSize: '1.85rem', marginBottom: '0.75rem' }}>Application Submitted!</h1>
+          <h1 className="heading-dashboard" style={{ marginBottom: '0.75rem' }}>Application Submitted!</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '520px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
             Your application for <strong style={{ color: 'var(--text-primary)' }}>{job.title}</strong> at{' '}
             <strong style={{ color: 'var(--text-primary)' }}>{job.company?.name}</strong> has been successfully delivered to the hiring team.
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <Link to="/applications" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem' }}>
+          <div className="flex-wrap" style={{ justifyContent: 'center', gap: '0.75rem 1rem' }}>
+            <Link to="/applications" className="btn btn-primary w-full-mobile" style={{ padding: '0.75rem 1.5rem' }}>
               View My Applications
             </Link>
-            <Link to={`/applications/${submitSuccess._id}`} className="btn btn-secondary" style={{ padding: '0.75rem 1.5rem' }}>
+            <Link to={`/applications/${submitSuccess._id}`} className="btn btn-secondary w-full-mobile" style={{ padding: '0.75rem 1.5rem' }}>
               View Application Details
             </Link>
-            <Link to="/jobs" className="btn btn-glass" style={{ padding: '0.75rem 1.5rem' }}>
+            <Link to="/jobs" className="btn btn-glass w-full-mobile" style={{ padding: '0.75rem 1.5rem' }}>
               Browse More Jobs
             </Link>
           </div>
@@ -184,32 +184,32 @@ export default function ApplyJobPage() {
       ) : (
         <>
           {/* Header Card */}
-          <div className="card card-glass" style={{ padding: '2rem', marginBottom: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+          <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
+            <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
               <span className="badge badge-primary">Job Application</span>
               <span className="badge badge-cyan" style={{ textTransform: 'capitalize' }}>{job.employmentType}</span>
             </div>
 
-            <h1 style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>{job.title}</h1>
+            <h1 className="heading-dashboard wrap-anywhere" style={{ marginBottom: '0.75rem' }}>{job.title}</h1>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Building2 size={16} color="var(--primary-400)" />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem 1.25rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Building2 size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                 <strong>{job.company?.name}</strong>
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <MapPin size={16} color="var(--primary-400)" />
+              <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <MapPin size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                 {job.location} ({job.workMode})
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-emerald)' }}>
-                <DollarSign size={16} />
+                <DollarSign size={16} style={{ flexShrink: 0 }} />
                 <strong>{formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency)}</strong>
               </span>
             </div>
           </div>
 
           {/* Phase 6 Resume Attachment Selector */}
-          <div className="card card-glass" style={{ padding: '1.75rem', marginBottom: '2rem' }}>
+          <div className="card card-glass card-pad" style={{ marginBottom: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <FileText size={20} color="var(--primary-400)" />
@@ -271,7 +271,7 @@ export default function ApplyJobPage() {
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                        <span style={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.925rem' }}>
+                        <span className="wrap-anywhere" style={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.925rem' }}>
                           {resume.originalFileName}
                         </span>
                         {resume.isDefault && (
@@ -358,7 +358,7 @@ export default function ApplyJobPage() {
           )}
 
           {/* Application Form */}
-          <form onSubmit={handleSubmit} className="card card-glass" style={{ padding: '2.5rem' }}>
+          <form onSubmit={handleSubmit} className="card card-glass card-pad-lg">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
               <FileText size={20} color="var(--primary-400)" />
               <h2 style={{ fontSize: '1.25rem' }}>Candidate Cover Letter</h2>
@@ -378,6 +378,7 @@ export default function ApplyJobPage() {
               <textarea
                 id="coverLetter"
                 rows={8}
+                className="form-input"
                 value={coverLetter}
                 onChange={(e) => setCoverLetter(e.target.value)}
                 maxLength={4000}
@@ -402,15 +403,15 @@ export default function ApplyJobPage() {
             </div>
 
             {/* Actions */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', borderTop: '1px solid var(--glass-border)', paddingTop: '1.5rem' }}>
-              <Link to={`/jobs/${id}`} className="btn btn-secondary">
+            <div className="flex-wrap" style={{ justifyContent: 'flex-end', gap: '0.75rem 1rem', borderTop: '1px solid var(--glass-border)', paddingTop: '1.5rem' }}>
+              <Link to={`/jobs/${id}`} className="btn btn-secondary w-full-mobile">
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn btn-primary"
-                style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: '170px', justifyContent: 'center' }}
+                className="btn btn-primary w-full-mobile"
+                style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}
               >
                 {submitting ? (
                   <>

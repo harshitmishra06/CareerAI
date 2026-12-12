@@ -85,11 +85,10 @@ export default function RegisterPage() {
       }}
     >
       <div
-        className="card card-glass"
+        className="card card-glass card-pad-lg"
         style={{
           width: '100%',
           maxWidth: '480px',
-          padding: '2.5rem',
           position: 'relative'
         }}
       >
@@ -110,7 +109,7 @@ export default function RegisterPage() {
           >
             <Cpu size={26} color="#ffffff" />
           </div>
-          <h2 style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>Create Account</h2>
+          <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.75rem)', marginBottom: '0.35rem' }}>Create Account</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
             Join CareerAI to unlock AI-powered career matching
           </p>
@@ -124,8 +123,8 @@ export default function RegisterPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '0.75rem',
+              gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+              gap: '0.5rem',
               background: 'rgba(15, 23, 42, 0.6)',
               padding: '0.35rem',
               borderRadius: 'var(--radius-md)',
@@ -134,49 +133,53 @@ export default function RegisterPage() {
           >
             <button
               type="button"
+              className="touch-target"
               onClick={() => setRole('candidate')}
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.5rem',
+                gap: '0.45rem',
                 padding: '0.65rem 0.5rem',
                 borderRadius: 'calc(var(--radius-md) - 2px)',
                 border: 'none',
                 cursor: 'pointer',
                 fontWeight: 600,
                 fontSize: '0.85rem',
+                minWidth: 0,
                 transition: 'all var(--transition-fast)',
                 background: role === 'candidate' ? 'var(--grad-primary)' : 'transparent',
                 color: role === 'candidate' ? '#ffffff' : 'var(--text-secondary)',
                 boxShadow: role === 'candidate' ? '0 2px 10px rgba(124, 58, 237, 0.4)' : 'none'
               }}
             >
-              <UserCheck size={16} />
+              <UserCheck size={16} style={{ flexShrink: 0 }} />
               <span>Candidate</span>
             </button>
 
             <button
               type="button"
+              className="touch-target"
               onClick={() => setRole('recruiter')}
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.5rem',
+                gap: '0.45rem',
                 padding: '0.65rem 0.5rem',
                 borderRadius: 'calc(var(--radius-md) - 2px)',
                 border: 'none',
                 cursor: 'pointer',
                 fontWeight: 600,
                 fontSize: '0.85rem',
+                minWidth: 0,
                 transition: 'all var(--transition-fast)',
                 background: role === 'recruiter' ? 'var(--grad-primary)' : 'transparent',
                 color: role === 'recruiter' ? '#ffffff' : 'var(--text-secondary)',
                 boxShadow: role === 'recruiter' ? '0 2px 10px rgba(124, 58, 237, 0.4)' : 'none'
               }}
             >
-              <Briefcase size={16} />
+              <Briefcase size={16} style={{ flexShrink: 0 }} />
               <span>Recruiter</span>
             </button>
           </div>
@@ -204,7 +207,7 @@ export default function RegisterPage() {
             }}
           >
             <AlertCircle size={18} style={{ flexShrink: 0 }} />
-            <span>{displayError}</span>
+            <span className="wrap-anywhere" style={{ minWidth: 0 }}>{displayError}</span>
           </div>
         )}
 
@@ -273,7 +276,7 @@ export default function RegisterPage() {
                 id="reg-password"
                 type={showPassword ? 'text' : 'password'}
                 className="form-input"
-                style={{ paddingLeft: '2.75rem', paddingRight: '2.75rem' }}
+                style={{ paddingLeft: '2.75rem', paddingRight: '3rem' }}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -282,10 +285,11 @@ export default function RegisterPage() {
               />
               <button
                 type="button"
+                className="touch-target"
                 onClick={() => setShowPassword(!showPassword)}
                 style={{
                   position: 'absolute',
-                  right: '0.85rem',
+                  right: '0.25rem',
                   top: '50%',
                   transform: 'translateY(-50%)',
                   background: 'none',
@@ -293,7 +297,8 @@ export default function RegisterPage() {
                   color: 'var(--text-muted)',
                   cursor: 'pointer',
                   display: 'flex',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >

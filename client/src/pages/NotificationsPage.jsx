@@ -129,31 +129,26 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1rem', maxWidth: '850px' }}>
+    <div className="container container-md page-shell">
       {/* Header */}
       <div
+        className="flex-between-wrap"
         style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '1rem',
           marginBottom: '2rem'
         }}
       >
-        <div>
+        <div className="min-w-0">
           <h1
+            className="heading-dashboard flex-wrap"
             style={{
-              fontSize: '2rem',
               fontWeight: 800,
-              display: 'flex',
               alignItems: 'center',
-              gap: '0.75rem',
+              gap: '0.65rem',
               color: 'var(--text-primary)'
             }}
           >
-            <Bell size={28} className="text-gradient" />
-            Notifications
+            <Bell size={28} className="text-gradient" style={{ flexShrink: 0 }} />
+            <span>Notifications</span>
             {meta.unreadCount > 0 && (
               <span className="badge badge-primary" style={{ fontSize: '0.85rem' }}>
                 {meta.unreadCount} new
@@ -169,7 +164,7 @@ export default function NotificationsPage() {
           <button
             onClick={handleMarkAllAsRead}
             disabled={markingAll}
-            className="btn btn-secondary"
+            className="btn btn-secondary w-full-mobile"
             style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}
           >
             <CheckCheck size={16} />
@@ -180,8 +175,8 @@ export default function NotificationsPage() {
 
       {/* Filter Tabs */}
       <div
+        className="flex-wrap"
         style={{
-          display: 'flex',
           gap: '0.5rem',
           borderBottom: '1px solid var(--glass-border)',
           paddingBottom: '0.75rem',
@@ -194,7 +189,7 @@ export default function NotificationsPage() {
             setCurrentPage(1);
           }}
           className={`btn ${!unreadOnly ? 'btn-primary' : 'btn-glass'}`}
-          style={{ fontSize: '0.85rem', padding: '0.35rem 0.85rem' }}
+          style={{ fontSize: '0.85rem', padding: '0.4rem 0.9rem' }}
         >
           All Notifications
         </button>
@@ -204,7 +199,7 @@ export default function NotificationsPage() {
             setCurrentPage(1);
           }}
           className={`btn ${unreadOnly ? 'btn-primary' : 'btn-glass'}`}
-          style={{ fontSize: '0.85rem', padding: '0.35rem 0.85rem' }}
+          style={{ fontSize: '0.85rem', padding: '0.4rem 0.9rem' }}
         >
           Unread Only {meta.unreadCount > 0 && `(${meta.unreadCount})`}
         </button>
@@ -213,12 +208,11 @@ export default function NotificationsPage() {
       {/* Error state */}
       {error && (
         <div
-          className="card"
+          className="card card-pad-sm wrap-anywhere"
           style={{
             background: 'rgba(239, 68, 68, 0.1)',
             borderColor: 'rgba(239, 68, 68, 0.3)',
             color: '#f87171',
-            padding: '1rem',
             marginBottom: '1.5rem'
           }}
         >
@@ -288,12 +282,11 @@ export default function NotificationsPage() {
             return (
               <div
                 key={n._id}
-                className="card"
+                className="card card-pad-sm"
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',
-                  gap: '1rem',
-                  padding: '1.15rem 1.25rem',
+                  gap: '0.85rem',
                   position: 'relative',
                   borderLeft: isRead ? '1px solid var(--glass-border)' : '3px solid var(--primary-500)',
                   background: isRead ? 'rgba(255, 255, 255, 0.015)' : 'rgba(124, 58, 237, 0.05)',
@@ -309,7 +302,8 @@ export default function NotificationsPage() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginTop: '0.15rem'
+                    marginTop: '0.15rem',
+                    flexShrink: 0
                   }}
                 >
                   {getTypeIcon(n.type)}
@@ -318,19 +312,20 @@ export default function NotificationsPage() {
                 {/* Content */}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div
+                    className="flex-between-wrap"
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.5rem',
-                      marginBottom: '0.25rem'
+                      alignItems: 'baseline',
+                      gap: '0.25rem 0.75rem',
+                      marginBottom: '0.3rem'
                     }}
                   >
                     <h4
+                      className="wrap-anywhere"
                       style={{
                         fontSize: '0.95rem',
                         fontWeight: isRead ? 600 : 700,
-                        color: isRead ? 'var(--text-secondary)' : 'var(--text-primary)'
+                        color: isRead ? 'var(--text-secondary)' : 'var(--text-primary)',
+                        minWidth: 0
                       }}
                     >
                       {n.title}
@@ -342,7 +337,8 @@ export default function NotificationsPage() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '0.25rem',
-                        whiteSpace: 'nowrap'
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                       }}
                     >
                       <Clock size={12} />
@@ -351,6 +347,7 @@ export default function NotificationsPage() {
                   </div>
 
                   <p
+                    className="wrap-anywhere"
                     style={{
                       fontSize: '0.875rem',
                       color: 'var(--text-secondary)',
@@ -362,14 +359,14 @@ export default function NotificationsPage() {
                   </p>
 
                   {/* Actions */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.6rem 0.75rem' }}>
                     {actionLink && (
                       <Link
                         to={actionLink}
-                        className="btn btn-glass"
+                        className="btn btn-glass w-full-mobile"
                         style={{
                           fontSize: '0.775rem',
-                          padding: '0.3rem 0.65rem',
+                          padding: '0.35rem 0.75rem',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.35rem'
@@ -383,10 +380,10 @@ export default function NotificationsPage() {
                     {!isRead && (
                       <button
                         onClick={() => handleMarkAsRead(n._id)}
-                        className="btn btn-secondary"
+                        className="btn btn-secondary w-full-mobile"
                         style={{
                           fontSize: '0.775rem',
-                          padding: '0.3rem 0.65rem',
+                          padding: '0.35rem 0.75rem',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.35rem'
@@ -407,11 +404,11 @@ export default function NotificationsPage() {
       {/* Pagination */}
       {meta.totalPages > 1 && (
         <div
+          className="flex-wrap"
           style={{
-            display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: '0.5rem',
+            gap: '0.5rem 0.75rem',
             marginTop: '2rem'
           }}
         >

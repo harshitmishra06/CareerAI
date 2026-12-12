@@ -138,17 +138,17 @@ export default function CandidateApplicationsPage() {
   ];
 
   return (
-    <div className="container" style={{ maxWidth: '1000px', margin: '2.5rem auto', padding: '0 1.5rem' }}>
+    <div className="container container-lg page-shell">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
-        <div>
+      <div className="flex-between-wrap" style={{ marginBottom: '2rem' }}>
+        <div className="min-w-0">
           <span className="badge badge-primary" style={{ marginBottom: '0.5rem' }}>Candidate Portal</span>
-          <h1 style={{ fontSize: '2rem' }}>My Job Applications</h1>
+          <h1 className="heading-dashboard">My Job Applications</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem' }}>
             Track your submissions, interview invitations, and status reviews across all roles.
           </p>
         </div>
-        <Link to="/jobs" className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <Link to="/jobs" className="btn btn-secondary w-full-mobile" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
           <Briefcase size={16} /> Browse More Jobs
         </Link>
       </div>
@@ -194,12 +194,14 @@ export default function CandidateApplicationsPage() {
             }}
             style={{
               padding: '0.45rem 0.95rem',
+              minHeight: 'var(--touch-target-min)',
               borderRadius: 'var(--radius-md)',
               border: 'none',
               cursor: 'pointer',
               fontWeight: 600,
               fontSize: '0.825rem',
               whiteSpace: 'nowrap',
+              flexShrink: 0,
               background: statusFilter === tab.val ? 'var(--grad-primary)' : 'transparent',
               color: statusFilter === tab.val ? '#ffffff' : 'var(--text-secondary)',
               transition: 'all 0.2s'
@@ -234,11 +236,11 @@ export default function CandidateApplicationsPage() {
           {applications.map((app) => (
             <div
               key={app._id}
-              className="card card-glass card-interactive"
-              style={{ padding: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem' }}
+              className="card card-glass card-interactive card-pad flex-between-wrap"
+              style={{ gap: '1.25rem' }}
             >
-              <div style={{ minWidth: '280px', flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
+              <div className="min-w-0" style={{ flex: '1 1 240px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
                   {getStatusBadge(app.status)}
                   <span className="badge badge-cyan" style={{ textTransform: 'capitalize' }}>
                     {app.job?.workMode || 'Remote'}
@@ -248,7 +250,7 @@ export default function CandidateApplicationsPage() {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.4rem' }}>
+                <h3 className="wrap-anywhere" style={{ fontSize: '1.25rem', marginBottom: '0.4rem' }}>
                   <Link
                     to={`/applications/${app._id}`}
                     style={{ color: 'var(--text-primary)', textDecoration: 'none', transition: 'color 0.2s' }}
@@ -259,37 +261,38 @@ export default function CandidateApplicationsPage() {
                   </Link>
                 </h3>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <Building2 size={15} color="var(--primary-400)" />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                  <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <Building2 size={15} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                     <strong>{app.job?.company?.name || 'Company'}</strong>
                   </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <MapPin size={15} color="var(--primary-400)" />
+                  <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <MapPin size={15} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                     {app.job?.location || 'Undisclosed'}
                   </span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <Clock size={15} />
+                    <Clock size={15} style={{ flexShrink: 0 }} />
                     Applied {new Date(app.appliedAt || app.createdAt).toLocaleDateString()}
                   </span>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div className="flex-wrap w-full-mobile" style={{ alignItems: 'center', gap: '0.75rem' }}>
                 <Link
                   to={`/applications/${app._id}`}
                   className="btn btn-secondary"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', padding: '0.5rem 1rem' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', padding: '0.5rem 1rem', flex: '1 1 auto' }}
                 >
                   <Eye size={15} /> Track Application
                 </Link>
                 {app.job?._id && (
                   <Link
                     to={`/jobs/${app.job._id}`}
-                    className="btn btn-glass"
+                    className="btn btn-glass btn-icon"
                     style={{ padding: '0.5rem 0.75rem' }}
                     title="View Job Posting"
+                    aria-label="View Job Posting"
                   >
                     <ExternalLink size={15} />
                   </Link>
@@ -302,7 +305,7 @@ export default function CandidateApplicationsPage() {
 
       {/* Pagination */}
       {meta.totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '2.5rem' }}>
+        <div className="flex-wrap" style={{ justifyContent: 'center', alignItems: 'center', gap: '0.75rem 1rem', marginTop: '2.5rem' }}>
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}

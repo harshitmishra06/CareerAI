@@ -91,30 +91,30 @@ export default function JobsPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '3rem 1.5rem', minHeight: '80vh' }}>
+    <div className="container page-shell" style={{ minHeight: '80vh' }}>
       {/* Page Header */}
       <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 2.5rem' }}>
         <span className="badge badge-cyan" style={{ marginBottom: '0.75rem' }}>
           Live Career Opportunities
         </span>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>
+        <h1 className="heading-page" style={{ marginBottom: '0.75rem' }}>
           Explore Open <span className="text-gradient">Positions</span>
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6 }}>
+        <p className="text-lead" style={{ color: 'var(--text-secondary)' }}>
           Discover verified roles from top tech teams. Filter by work mode, employment type, or key skills.
         </p>
       </div>
 
       {/* Search Bar & Filters Section */}
-      <div className="card card-glass" style={{ padding: '1.5rem', marginBottom: '2.5rem' }}>
+      <div className="card card-glass card-pad" style={{ marginBottom: '2.5rem' }}>
         <form onSubmit={handleSearchSubmit}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', alignItems: 'center' }}>
+          <div className="form-grid-3" style={{ alignItems: 'center' }}>
             {/* Keyword Search */}
             <div style={{ position: 'relative' }}>
               <Search
                 size={18}
                 color="var(--text-muted)"
-                style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }}
+                style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
               <input
                 type="text"
@@ -131,7 +131,7 @@ export default function JobsPage() {
               <MapPin
                 size={18}
                 color="var(--text-muted)"
-                style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }}
+                style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
               <input
                 type="text"
@@ -144,7 +144,7 @@ export default function JobsPage() {
             </div>
 
             {/* Search Button */}
-            <button type="submit" className="btn btn-primary" style={{ padding: '0.75rem 1.25rem' }}>
+            <button type="submit" className="btn btn-primary w-full-mobile" style={{ padding: '0.75rem 1.25rem' }}>
               <Search size={16} />
               <span>Search Jobs</span>
             </button>
@@ -152,67 +152,67 @@ export default function JobsPage() {
 
           {/* Quick Filter Pills Row */}
           <div
+            className="flex-between-wrap"
             style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              alignItems: 'center',
+              gap: '0.85rem 1rem',
               marginTop: '1.25rem',
               paddingTop: '1rem',
               borderTop: '1px solid var(--glass-border)'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              <Filter size={15} /> Filters:
+            <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.75rem', flex: '1 1 auto', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                <Filter size={15} /> Filters:
+              </div>
+
+              {/* Work Mode Select */}
+              <select
+                value={workMode}
+                onChange={(e) => {
+                  setWorkMode(e.target.value);
+                  setPage(1);
+                }}
+                className="form-input w-full-mobile"
+                style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem' }}
+              >
+                <option value="">Work Mode (All)</option>
+                <option value="remote">Remote Only</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="onsite">On-Site</option>
+              </select>
+
+              {/* Employment Type Select */}
+              <select
+                value={employmentType}
+                onChange={(e) => {
+                  setEmploymentType(e.target.value);
+                  setPage(1);
+                }}
+                className="form-input w-full-mobile"
+                style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem' }}
+              >
+                <option value="">Employment Type (All)</option>
+                <option value="full-time">Full-Time</option>
+                <option value="part-time">Part-Time</option>
+                <option value="contract">Contract</option>
+                <option value="internship">Internship</option>
+                <option value="freelance">Freelance</option>
+              </select>
+
+              {/* Clear Filters Button */}
+              {(searchTerm || location || workMode || employmentType) && (
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="btn btn-glass"
+                  style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem', color: 'var(--accent-rose)' }}
+                >
+                  <X size={14} /> Clear Filters
+                </button>
+              )}
             </div>
 
-            {/* Work Mode Select */}
-            <select
-              value={workMode}
-              onChange={(e) => {
-                setWorkMode(e.target.value);
-                setPage(1);
-              }}
-              className="form-input"
-              style={{ width: 'auto', padding: '0.4rem 0.85rem', fontSize: '0.85rem' }}
-            >
-              <option value="">Work Mode (All)</option>
-              <option value="remote">Remote Only</option>
-              <option value="hybrid">Hybrid</option>
-              <option value="onsite">On-Site</option>
-            </select>
-
-            {/* Employment Type Select */}
-            <select
-              value={employmentType}
-              onChange={(e) => {
-                setEmploymentType(e.target.value);
-                setPage(1);
-              }}
-              className="form-input"
-              style={{ width: 'auto', padding: '0.4rem 0.85rem', fontSize: '0.85rem' }}
-            >
-              <option value="">Employment Type (All)</option>
-              <option value="full-time">Full-Time</option>
-              <option value="part-time">Part-Time</option>
-              <option value="contract">Contract</option>
-              <option value="internship">Internship</option>
-              <option value="freelance">Freelance</option>
-            </select>
-
-            {/* Clear Filters Button */}
-            {(searchTerm || location || workMode || employmentType) && (
-              <button
-                type="button"
-                onClick={handleClearFilters}
-                className="btn btn-glass"
-                style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem', color: 'var(--accent-rose)' }}
-              >
-                <X size={14} /> Clear Filters
-              </button>
-            )}
-
-            <div style={{ marginLeft: 'auto', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
               Showing {jobs.length} of {meta.total} published jobs
             </div>
           </div>
@@ -244,12 +244,12 @@ export default function JobsPage() {
           </button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.5rem' }}>
+        <div className="cards-auto-grid">
           {jobs.map((job) => (
-            <div key={job._id} className="card card-glass card-interactive" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column' }}>
+            <div key={job._id} className="card card-glass card-interactive card-pad" style={{ display: 'flex', flexDirection: 'column' }}>
               {/* Header: Company & Badges */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div className="flex-between-wrap" style={{ alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: '1 1 auto' }}>
                   <div
                     style={{
                       width: '40px',
@@ -260,29 +260,30 @@ export default function JobsPage() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       color: 'var(--primary-400)',
-                      border: '1px solid rgba(124, 58, 237, 0.25)'
+                      border: '1px solid rgba(124, 58, 237, 0.25)',
+                      flexShrink: 0
                     }}
                   >
                     <Building2 size={20} />
                   </div>
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      {job.company?.name || 'Partner Company'}
+                  <div className="min-w-0">
+                    <div className="wrap-anywhere" style={{ fontWeight: 600, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                      <span>{job.company?.name || 'Partner Company'}</span>
                       {job.company?.isVerified && (
-                        <CheckCircle2 size={14} color="var(--accent-emerald)" title="Verified Company" />
+                        <CheckCircle2 size={14} color="var(--accent-emerald)" title="Verified Company" style={{ flexShrink: 0 }} />
                       )}
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{job.company?.industry || 'Tech'}</div>
+                    <div className="wrap-anywhere" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{job.company?.industry || 'Tech'}</div>
                   </div>
                 </div>
 
-                <span className="badge badge-primary" style={{ textTransform: 'capitalize' }}>
+                <span className="badge badge-primary" style={{ textTransform: 'capitalize', flexShrink: 0 }}>
                   {job.workMode}
                 </span>
               </div>
 
               {/* Job Title */}
-              <h2 style={{ fontSize: '1.25rem', marginBottom: '0.65rem', lineHeight: 1.3 }}>
+              <h2 className="wrap-anywhere" style={{ fontSize: '1.25rem', marginBottom: '0.65rem', lineHeight: 1.3 }}>
                 <Link to={`/jobs/${job._id}`} style={{ color: 'var(--text-primary)' }}>
                   {job.title}
                 </Link>
@@ -346,10 +347,9 @@ export default function JobsPage() {
 
               {/* Card Footer */}
               <div
+                className="flex-between-wrap"
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
+                  gap: '0.75rem',
                   paddingTop: '1rem',
                   borderTop: '1px solid var(--glass-border)',
                   fontSize: '0.8rem',
@@ -380,7 +380,7 @@ export default function JobsPage() {
 
       {/* Pagination Controls */}
       {meta.totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '3rem' }}>
+        <div className="flex-wrap" style={{ justifyContent: 'center', alignItems: 'center', gap: '0.75rem 1rem', marginTop: '3rem' }}>
           <button
             onClick={() => setPage((prev) => Math.max(1, prev - 1))}
             disabled={page === 1}

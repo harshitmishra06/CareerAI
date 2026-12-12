@@ -102,14 +102,14 @@ export default function RecruiterJobsPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '3rem 1.5rem', minHeight: '80vh' }}>
+    <div className="container page-shell" style={{ minHeight: '80vh' }}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
-        <div>
+      <div className="flex-between-wrap" style={{ marginBottom: '2rem' }}>
+        <div className="min-w-0">
           <span className="badge badge-primary" style={{ marginBottom: '0.5rem' }}>
             Recruiter Dashboard
           </span>
-          <h1 style={{ fontSize: '2rem' }}>Job Posting Management</h1>
+          <h1 className="heading-dashboard">Job Posting Management</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
             Create, publish, edit, and track the lifecycle of your company's career openings.
           </p>
@@ -117,7 +117,7 @@ export default function RecruiterJobsPage() {
 
         <Link
           to="/recruiter/jobs/new"
-          className="btn btn-primary"
+          className="btn btn-primary w-full-mobile"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
         >
           <PlusCircle size={16} /> Create New Job
@@ -127,26 +127,20 @@ export default function RecruiterJobsPage() {
       {/* Missing Company Alert */}
       {!hasCompany && (
         <div
-          className="card card-glass"
+          className="card card-glass card-pad flex-between-wrap"
           style={{
-            padding: '1.5rem',
             marginBottom: '2rem',
             borderLeft: '4px solid var(--accent-amber)',
-            background: 'rgba(245, 158, 11, 0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1rem'
+            background: 'rgba(245, 158, 11, 0.08)'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Building2 size={24} color="var(--accent-amber)" />
-            <div>
+          <div className="min-w-0" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 220px' }}>
+            <Building2 size={24} color="var(--accent-amber)" style={{ flexShrink: 0 }} />
+            <div className="wrap-anywhere" style={{ minWidth: 0 }}>
               <strong>Company Profile Required:</strong> You must create your company profile before publishing jobs.
             </div>
           </div>
-          <Link to="/recruiter/company" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
+          <Link to="/recruiter/company" className="btn btn-secondary w-full-mobile" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
             Setup Company Profile
           </Link>
         </div>
@@ -155,6 +149,7 @@ export default function RecruiterJobsPage() {
       {/* Notifications */}
       {feedbackMsg && (
         <div
+          className="wrap-anywhere"
           style={{
             padding: '0.85rem 1.25rem',
             borderRadius: 'var(--radius-md)',
@@ -171,6 +166,7 @@ export default function RecruiterJobsPage() {
 
       {error && (
         <div
+          className="wrap-anywhere"
           style={{
             padding: '0.85rem 1.25rem',
             borderRadius: 'var(--radius-md)',
@@ -192,7 +188,8 @@ export default function RecruiterJobsPage() {
           gap: '0.5rem',
           borderBottom: '1px solid var(--glass-border)',
           marginBottom: '2rem',
-          paddingBottom: '0.5rem'
+          paddingBottom: '0.5rem',
+          overflowX: 'auto'
         }}
       >
         {[
@@ -209,11 +206,14 @@ export default function RecruiterJobsPage() {
             }}
             style={{
               padding: '0.5rem 1rem',
+              minHeight: 'var(--touch-target-min)',
               borderRadius: 'var(--radius-md)',
               border: 'none',
               cursor: 'pointer',
               fontWeight: 600,
               fontSize: '0.875rem',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
               background: statusFilter === tab.val ? 'var(--grad-primary)' : 'transparent',
               color: statusFilter === tab.val ? '#ffffff' : 'var(--text-secondary)'
             }}
@@ -247,40 +247,33 @@ export default function RecruiterJobsPage() {
           {jobs.map((job) => (
             <div
               key={job._id}
-              className="card card-glass"
-              style={{
-                padding: '1.5rem 1.75rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '1.25rem'
-              }}
+              className="card card-glass card-pad flex-between-wrap"
+              style={{ gap: '1.25rem' }}
             >
               {/* Left Column: Job Info */}
-              <div style={{ flex: '1 1 350px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
-                  <h3 style={{ fontSize: '1.2rem' }}>{job.title}</h3>
+              <div className="min-w-0" style={{ flex: '1 1 240px' }}>
+                <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem 0.75rem', marginBottom: '0.4rem' }}>
+                  <h3 className="wrap-anywhere" style={{ fontSize: '1.2rem' }}>{job.title}</h3>
                   {getStatusBadge(job.status)}
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.825rem' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <MapPin size={13} /> {job.location}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem', color: 'var(--text-secondary)', fontSize: '0.825rem' }}>
+                  <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <MapPin size={13} style={{ flexShrink: 0 }} /> {job.location}
                   </span>
                   <span style={{ textTransform: 'capitalize' }}>
                     {job.workMode} • {job.employmentType}
                   </span>
                   {job.publishedAt && (
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <Clock size={13} /> Published: {new Date(job.publishedAt).toLocaleDateString()}
+                      <Clock size={13} style={{ flexShrink: 0 }} /> Published: {new Date(job.publishedAt).toLocaleDateString()}
                     </span>
                   )}
                 </div>
               </div>
 
               {/* Right Column: Actions */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <div className="flex-wrap w-full-mobile" style={{ alignItems: 'center', gap: '0.65rem' }}>
                 {/* Status Toggle Actions */}
                 {job.status === 'draft' && (
                   <button
@@ -353,7 +346,7 @@ export default function RecruiterJobsPage() {
 
       {/* Pagination */}
       {meta.totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '2.5rem' }}>
+        <div className="flex-wrap" style={{ justifyContent: 'center', alignItems: 'center', gap: '0.75rem 1rem', marginTop: '2.5rem' }}>
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}

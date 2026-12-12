@@ -7,41 +7,69 @@
 }
 
 .hero-section {
-  padding: 5rem 0 3rem;
+  padding: 2.5rem 0 2rem;
   text-align: center;
   position: relative;
 }
 
 .hero-badge {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .hero-title {
-  font-size: 3.5rem;
+  font-size: var(--text-hero);
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 1.25rem;
 }
 
 .hero-subtitle {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--text-secondary);
   max-width: 680px;
-  margin: 0 auto 2.5rem;
-  line-height: 1.7;
+  margin: 0 auto 2rem;
+  line-height: 1.65;
 }
 
 .status-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
+  max-width: 100%;
   border-radius: var(--radius-full);
   background: rgba(15, 23, 42, 0.8);
   border: 1px solid var(--glass-border);
   font-size: 0.85rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   backdrop-filter: blur(8px);
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    padding: 4rem 0 2.5rem;
+  }
+
+  .hero-badge {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .status-pill {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    padding: 5rem 0 3rem;
+  }
 }
 
 .status-indicator {
@@ -67,17 +95,41 @@
 
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
 }
 
 .portal-card {
-  padding: 2rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .portal-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 3rem;
+  }
+
+  .portal-card {
+    padding: 2rem;
+  }
 }
 
 .portal-icon {
@@ -126,15 +178,33 @@
 }
 
 .roadmap-section {
-  padding: 4rem 0;
-  margin-top: 2rem;
+  padding: 2.5rem 0;
+  margin-top: 1.5rem;
 }
 
 .roadmap-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .roadmap-section {
+    padding: 4rem 0;
+    margin-top: 2rem;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    margin-top: 2rem;
+  }
 }
 
 .phase-item {

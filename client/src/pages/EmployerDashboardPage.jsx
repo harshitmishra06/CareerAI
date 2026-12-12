@@ -75,30 +75,27 @@ export default function EmployerDashboardPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1rem' }}>
+    <div className="container page-shell">
       {/* Header */}
       <div
+        className="flex-between-wrap"
         style={{
-          display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'flex-start',
-          flexWrap: 'wrap',
-          gap: '1rem',
           marginBottom: '2rem'
         }}
       >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+        <div className="min-w-0">
+          <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
             <span className="badge badge-success" style={{ fontSize: '0.75rem' }}>
               Employer Portal
             </span>
             {dashboard?.company?.details && (
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+              <span className="wrap-anywhere" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 {dashboard.company.details.name}
               </span>
             )}
           </div>
-          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+          <h1 className="heading-dashboard" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
             Hiring Dashboard
           </h1>
           <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
@@ -107,26 +104,27 @@ export default function EmployerDashboardPage() {
         </div>
 
         {/* Tab Controls & Refresh */}
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div className="flex-wrap w-full-mobile" style={{ gap: '0.5rem' }}>
           <button
             onClick={() => setActiveTab('overview')}
             className={`btn ${activeTab === 'overview' ? 'btn-primary' : 'btn-glass'}`}
-            style={{ fontSize: '0.875rem' }}
+            style={{ fontSize: '0.875rem', flex: '1 1 auto' }}
           >
             Overview
           </button>
           <button
             onClick={() => setActiveTab('analytics')}
             className={`btn ${activeTab === 'analytics' ? 'btn-primary' : 'btn-glass'}`}
-            style={{ fontSize: '0.875rem' }}
+            style={{ fontSize: '0.875rem', flex: '1 1 auto' }}
           >
             <TrendingUp size={15} style={{ marginRight: '0.35rem' }} /> Analytics
           </button>
           <button
             onClick={loadData}
-            className="btn btn-glass"
+            className="btn btn-glass btn-icon"
             style={{ padding: '0.5rem' }}
             title="Refresh Data"
+            aria-label="Refresh Data"
           >
             <RefreshCw size={15} />
           </button>
@@ -136,19 +134,16 @@ export default function EmployerDashboardPage() {
       {/* Error State */}
       {error && (
         <div
-          className="card"
+          className="card card-pad-sm flex-between-wrap"
           style={{
             background: 'rgba(239, 68, 68, 0.1)',
             borderColor: 'rgba(239, 68, 68, 0.3)',
             color: '#f87171',
-            padding: '1rem',
             marginBottom: '2rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
+            gap: '0.75rem'
           }}
         >
-          <span>{error}</span>
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{error}</span>
           <button onClick={loadData} className="btn btn-glass" style={{ fontSize: '0.8rem' }}>
             Retry
           </button>
@@ -158,10 +153,8 @@ export default function EmployerDashboardPage() {
       {/* Loading Skeleton */}
       {loading && (
         <div
+          className="dashboard-stats-grid"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '1.25rem',
             marginBottom: '2rem'
           }}
         >
@@ -186,15 +179,13 @@ export default function EmployerDashboardPage() {
             <>
               {/* Metric Cards Grid */}
               <div
+                className="dashboard-stats-grid"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-                  gap: '1.25rem',
                   marginBottom: '2rem'
                 }}
               >
                 {/* 1. Total Jobs */}
-                <div className="card" style={{ padding: '1.35rem' }}>
+                <div className="card card-pad">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       Total Jobs Posted
@@ -206,7 +197,7 @@ export default function EmployerDashboardPage() {
                   <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     {dashboard.jobs.total}
                   </div>
-                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <div className="flex-wrap" style={{ gap: '0.35rem 0.5rem', marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     <span>{dashboard.jobs.published} Published</span> •
                     <span>{dashboard.jobs.draft} Drafts</span> •
                     <span>{dashboard.jobs.closed} Closed</span>
@@ -214,7 +205,7 @@ export default function EmployerDashboardPage() {
                 </div>
 
                 {/* 2. Total Applications */}
-                <div className="card" style={{ padding: '1.35rem' }}>
+                <div className="card card-pad">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       Total Applicants
@@ -226,7 +217,7 @@ export default function EmployerDashboardPage() {
                   <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     {dashboard.applications.total}
                   </div>
-                  <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <div className="flex-wrap" style={{ gap: '0.35rem 0.4rem', marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     <span>{dashboard.applications.shortlisted} Shortlisted</span> •
                     <span>{dashboard.applications.interview} Interview</span> •
                     <span>{dashboard.applications.selected} Selected</span>
@@ -234,7 +225,7 @@ export default function EmployerDashboardPage() {
                 </div>
 
                 {/* 3. Published Active Roles */}
-                <div className="card" style={{ padding: '1.35rem' }}>
+                <div className="card card-pad">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       Active Openings
@@ -252,7 +243,7 @@ export default function EmployerDashboardPage() {
                 </div>
 
                 {/* 4. Company Profile */}
-                <div className="card" style={{ padding: '1.35rem' }}>
+                <div className="card card-pad">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       Company Status
@@ -261,7 +252,7 @@ export default function EmployerDashboardPage() {
                       <Building2 size={18} color="#06b6d4" />
                     </div>
                   </div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  <div className="wrap-anywhere" style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     {dashboard.company.details?.name || 'Unregistered'}
                   </div>
                   <div style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -278,19 +269,13 @@ export default function EmployerDashboardPage() {
 
               {/* Quick Actions Bar */}
               <div
-                className="card"
+                className="card card-pad flex-between-wrap"
                 style={{
-                  padding: '1.25rem 1.5rem',
                   marginBottom: '2rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
                   background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.04))'
                 }}
               >
-                <div>
+                <div className="min-w-0">
                   <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     Employer Actions
                   </h3>
@@ -298,34 +283,27 @@ export default function EmployerDashboardPage() {
                     Quick access to common recruitment workflows.
                   </p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Link to="/recruiter/jobs/new" className="btn btn-primary" style={{ fontSize: '0.85rem' }}>
+                <div className="flex-wrap w-full-mobile" style={{ gap: '0.75rem' }}>
+                  <Link to="/recruiter/jobs/new" className="btn btn-primary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <PlusCircle size={15} /> Create Job
                   </Link>
-                  <Link to="/recruiter/jobs" className="btn btn-secondary" style={{ fontSize: '0.85rem' }}>
+                  <Link to="/recruiter/jobs" className="btn btn-secondary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <Briefcase size={15} /> Manage Jobs
                   </Link>
-                  <Link to="/recruiter/company" className="btn btn-secondary" style={{ fontSize: '0.85rem' }}>
+                  <Link to="/recruiter/company" className="btn btn-secondary w-full-mobile" style={{ fontSize: '0.85rem' }}>
                     <Settings size={15} /> Manage Company
                   </Link>
                 </div>
               </div>
 
               {/* Two Column Section: Recent Postings & Recent Applications */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-                  gap: '1.5rem'
-                }}
-              >
+              <div className="grid-2-wide">
                 {/* Recent Jobs */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad min-w-0">
                   <div
+                    className="flex-between-wrap"
                     style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
+                      gap: '0.5rem',
                       marginBottom: '1.25rem'
                     }}
                   >
@@ -360,30 +338,29 @@ export default function EmployerDashboardPage() {
                       {dashboard.jobs.recent.map((job) => (
                         <div
                           key={job._id}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
+                            gap: '0.75rem',
                             padding: '0.85rem 1rem',
                             borderRadius: '8px',
                             background: 'rgba(255, 255, 255, 0.02)',
                             border: '1px solid var(--glass-border)'
                           }}
                         >
-                          <div>
-                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
+                          <div className="min-w-0" style={{ flex: '1 1 180px' }}>
+                            <div className="wrap-anywhere" style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
                               {job.title}
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                            <div className="wrap-anywhere" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                               {job.location} • {job.workMode}
                             </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                          <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem 0.75rem', flexShrink: 0 }}>
                             {getStatusBadge(job.status)}
                             <Link
                               to={`/recruiter/jobs/${job._id}/applications`}
                               className="btn btn-glass"
-                              style={{ padding: '0.3rem 0.6rem', fontSize: '0.75rem' }}
+                              style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem' }}
                               title="View applicants"
                             >
                               Applicants
@@ -396,12 +373,11 @@ export default function EmployerDashboardPage() {
                 </div>
 
                 {/* Recent Applications Received */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad min-w-0">
                   <div
+                    className="flex-between-wrap"
                     style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
+                      gap: '0.5rem',
                       marginBottom: '1.25rem'
                     }}
                   >
@@ -423,30 +399,29 @@ export default function EmployerDashboardPage() {
                       {dashboard.applications.recent.map((app) => (
                         <div
                           key={app._id}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
+                            gap: '0.75rem',
                             padding: '0.85rem 1rem',
                             borderRadius: '8px',
                             background: 'rgba(255, 255, 255, 0.02)',
                             border: '1px solid var(--glass-border)'
                           }}
                         >
-                          <div>
-                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
+                          <div className="min-w-0" style={{ flex: '1 1 180px' }}>
+                            <div className="wrap-anywhere" style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.925rem' }}>
                               {app.candidate?.user?.name || 'Applicant'}
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                            <div className="wrap-anywhere" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                               Applied for: <span style={{ color: 'var(--text-secondary)' }}>{app.job?.title || 'Job'}</span>
                             </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                          <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem 0.75rem', flexShrink: 0 }}>
                             {getStatusBadge(app.status)}
                             <Link
                               to={`/recruiter/jobs/${app.job?._id}/applications`}
                               className="btn btn-glass"
-                              style={{ padding: '0.3rem 0.6rem', fontSize: '0.75rem' }}
+                              style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem' }}
                             >
                               Review
                             </Link>
@@ -464,7 +439,7 @@ export default function EmployerDashboardPage() {
           {activeTab === 'analytics' && analytics && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* Application Status Pipeline */}
-              <div className="card" style={{ padding: '1.5rem' }}>
+              <div className="card card-pad">
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
                   Candidate Pipeline Distribution
                 </h3>
@@ -481,9 +456,9 @@ export default function EmployerDashboardPage() {
                       return (
                         <div key={item.status}>
                           <div
+                            className="flex-between-wrap"
                             style={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
+                              gap: '0.35rem',
                               fontSize: '0.85rem',
                               marginBottom: '0.35rem'
                             }}
@@ -518,15 +493,9 @@ export default function EmployerDashboardPage() {
               </div>
 
               {/* Two Column: Top Jobs & Activity Over Time */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                  gap: '1.5rem'
-                }}
-              >
+              <div className="grid-2">
                 {/* Top Jobs by Applications */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad min-w-0">
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
                     Top Jobs by Applicants
                   </h3>
@@ -537,16 +506,15 @@ export default function EmployerDashboardPage() {
                       {analytics.topJobsByApplications.map((j) => (
                         <div
                           key={j.jobId}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
+                            gap: '0.5rem',
                             padding: '0.65rem 0.85rem',
                             borderRadius: '6px',
                             background: 'rgba(255, 255, 255, 0.02)'
                           }}
                         >
-                          <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>{j.title}</span>
+                          <span className="wrap-anywhere" style={{ fontSize: '0.875rem', fontWeight: 600, minWidth: 0 }}>{j.title}</span>
                           <span className="badge badge-primary">{j.applicationCount} applicants</span>
                         </div>
                       ))}
@@ -555,7 +523,7 @@ export default function EmployerDashboardPage() {
                 </div>
 
                 {/* Applications Over Time */}
-                <div className="card" style={{ padding: '1.5rem' }}>
+                <div className="card card-pad min-w-0">
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
                     Recruitment Velocity
                   </h3>
@@ -566,10 +534,9 @@ export default function EmployerDashboardPage() {
                       {analytics.applicationsOverTime.map((p) => (
                         <div
                           key={p.period}
+                          className="flex-between-wrap"
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
+                            gap: '0.5rem',
                             padding: '0.65rem 0.85rem',
                             borderRadius: '6px',
                             background: 'rgba(255, 255, 255, 0.02)'

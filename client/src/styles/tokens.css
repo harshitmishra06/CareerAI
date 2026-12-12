@@ -57,6 +57,18 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
+  /* Responsive Layout & Fluid Typography Tokens
+     Project Breakpoints (mobile-first): 640px (sm), 768px (md), 1024px (lg), 1280px (xl) */
+  --container-max-width: 1200px;
+  --navbar-height: 72px;
+  --touch-target-min: 44px;
+  --text-hero: clamp(2rem, 6vw, 3.5rem);
+  --text-page-title: clamp(1.625rem, 3.5vw, 2.5rem);
+  --text-dashboard-title: clamp(1.5rem, 3vw, 2.25rem);
+  --text-section-title: clamp(1.35rem, 2.5vw, 2rem);
+  --text-card-title: clamp(1.1rem, 2vw, 1.35rem);
+  --text-lead: clamp(0.95rem, 1.5vw, 1.05rem);
+
   /* Radii */
   --radius-sm: 6px;
   --radius-md: 10px;

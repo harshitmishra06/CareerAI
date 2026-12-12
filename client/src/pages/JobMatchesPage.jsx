@@ -111,10 +111,10 @@ export default function JobMatchesPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1.5rem 5rem' }}>
+    <div className="container page-shell">
       {/* Hero Header */}
       <div style={{ marginBottom: '2.5rem' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
+        <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
           <span
             className="badge badge-primary"
             style={{
@@ -142,10 +142,10 @@ export default function JobMatchesPage() {
           </span>
         </div>
 
-        <h1 style={{ fontSize: '2.4rem', fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="heading-page" style={{ fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
           Personalized <span className="text-gradient">Job Recommendations</span>
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '750px', lineHeight: 1.6 }}>
+        <p className="text-lead" style={{ color: 'var(--text-secondary)', maxWidth: '750px' }}>
           Jobs dynamically ranked by compatibility with your profile skills, verified experience, and resume keywords.
         </p>
 
@@ -155,12 +155,13 @@ export default function JobMatchesPage() {
             style={{
               marginTop: '1.25rem',
               display: 'inline-flex',
+              maxWidth: '100%',
               alignItems: 'center',
-              gap: '1.25rem',
+              gap: '0.5rem 1rem',
               background: 'rgba(15, 23, 42, 0.5)',
               border: '1px solid var(--glass-border)',
               borderRadius: '10px',
-              padding: '0.65rem 1.25rem',
+              padding: '0.65rem 1rem',
               fontSize: '0.85rem',
               color: 'var(--text-secondary)',
               flexWrap: 'wrap'
@@ -188,15 +189,10 @@ export default function JobMatchesPage() {
 
       {/* Filter and Search Bar */}
       <div
-        className="card card-glass"
+        className="card card-glass card-pad flex-between-wrap"
         style={{
-          padding: '1.25rem 1.5rem',
           marginBottom: '2rem',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '1.25rem',
-          alignItems: 'center',
-          justifyContent: 'space-between'
+          gap: '1rem 1.25rem'
         }}
       >
         {/* Left: Min Score Pills */}
@@ -221,7 +217,8 @@ export default function JobMatchesPage() {
                 color: minScore === item.val ? '#ffffff' : 'var(--text-secondary)',
                 border: minScore === item.val ? '1px solid var(--primary-500)' : '1px solid var(--glass-border)',
                 borderRadius: '8px',
-                padding: '0.4rem 0.85rem',
+                padding: '0.45rem 0.85rem',
+                minHeight: 'var(--touch-target-min)',
                 fontSize: '0.825rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -234,15 +231,15 @@ export default function JobMatchesPage() {
         </div>
 
         {/* Center / Right: Work Mode & Keyword Search */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className="flex-wrap w-full-mobile" style={{ alignItems: 'center', gap: '0.75rem' }}>
           <select
-            className="input"
+            className="form-input w-full-mobile"
             value={workMode}
             onChange={(e) => {
               setWorkMode(e.target.value);
               setCurrentPage(1);
             }}
-            style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem', minWidth: '130px', background: '#090d16' }}
+            style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem', background: '#090d16' }}
           >
             <option value="">All Work Modes</option>
             <option value="remote">Remote Only</option>
@@ -250,19 +247,19 @@ export default function JobMatchesPage() {
             <option value="onsite">On-site</option>
           </select>
 
-          <form onSubmit={handleSearchSubmit} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <div style={{ position: 'relative' }}>
+          <form onSubmit={handleSearchSubmit} className="flex-wrap w-full-mobile" style={{ alignItems: 'center', gap: '0.5rem', flex: '1 1 auto' }}>
+            <div style={{ position: 'relative', flex: '1 1 180px', minWidth: 0 }}>
               <input
                 type="text"
-                className="input"
+                className="form-input"
                 placeholder="Search job title..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                style={{ padding: '0.45rem 0.85rem 0.45rem 2rem', fontSize: '0.85rem', width: '180px' }}
+                style={{ padding: '0.45rem 0.85rem 0.45rem 2.1rem', fontSize: '0.85rem' }}
               />
-              <Search size={14} style={{ position: 'absolute', left: '0.65rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+              <Search size={14} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
             </div>
-            <button type="submit" className="btn btn-secondary" style={{ padding: '0.45rem 0.75rem', fontSize: '0.85rem' }}>
+            <button type="submit" className="btn btn-secondary w-full-mobile" style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem' }}>
               Filter
             </button>
           </form>
@@ -312,7 +309,7 @@ export default function JobMatchesPage() {
               ? `No published jobs met your threshold of ${minScore}% match. Try lowering the minimum score filter.`
               : 'Add more skills or experience to your Candidate Profile to receive tailored job recommendations.'}
           </p>
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
+          <div className="flex-wrap" style={{ gap: '0.75rem', justifyContent: 'center' }}>
             {minScore > 0 && (
               <button
                 type="button"
@@ -341,9 +338,8 @@ export default function JobMatchesPage() {
             return (
               <div
                 key={job._id}
-                className="card card-glass"
+                className="card card-glass card-pad-lg"
                 style={{
-                  padding: '2rem',
                   border: `1px solid ${theme.border}`,
                   transition: 'all 0.2s ease',
                   position: 'relative',
@@ -368,12 +364,12 @@ export default function JobMatchesPage() {
                     flexWrap: 'wrap',
                     justifyContent: 'space-between',
                     alignItems: 'flex-start',
-                    gap: '1.5rem',
+                    gap: '1.25rem',
                     marginBottom: '1.25rem'
                   }}
                 >
                   {/* Left: Job Meta & Title */}
-                  <div style={{ flex: '1 1 450px' }}>
+                  <div className="min-w-0" style={{ flex: '1 1 260px' }}>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.65rem' }}>
                       <span className="badge badge-primary" style={{ textTransform: 'capitalize' }}>
                         {job.workMode}
@@ -388,7 +384,7 @@ export default function JobMatchesPage() {
                       )}
                     </div>
 
-                    <h2 style={{ fontSize: '1.45rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+                    <h2 className="wrap-anywhere" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.45rem)', fontWeight: 700, marginBottom: '0.4rem' }}>
                       <Link
                         to={`/jobs/${job._id}`}
                         style={{ color: '#f8fafc', textDecoration: 'none' }}
@@ -399,17 +395,17 @@ export default function JobMatchesPage() {
                       </Link>
                     </h2>
 
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                        <Building2 size={14} color="var(--primary-400)" />
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem 1.25rem', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
+                      <span className="wrap-anywhere" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                        <Building2 size={14} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                         <strong>{job.company?.name}</strong>
                       </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                        <MapPin size={14} color="var(--primary-400)" />
+                      <span className="wrap-anywhere" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                        <MapPin size={14} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                         {job.location}
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-emerald)' }}>
-                        <DollarSign size={14} />
+                        <DollarSign size={14} style={{ flexShrink: 0 }} />
                         <strong>{formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency)}</strong>
                       </span>
                     </div>
@@ -458,7 +454,7 @@ export default function JobMatchesPage() {
                 </div>
 
                 {/* Skill Overlap Breakdown (Matched vs Missing) */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+                <div className="grid-2" style={{ gap: '1rem', marginBottom: '1.5rem' }}>
                   {/* Matched */}
                   <div>
                     <div style={{ fontSize: '0.775rem', fontWeight: 600, color: '#34d399', textTransform: 'uppercase', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -523,11 +519,8 @@ export default function JobMatchesPage() {
 
                 {/* Bottom CTA Row */}
                 <div
+                  className="flex-between-wrap"
                   style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
                     gap: '1rem',
                     borderTop: '1px solid var(--glass-border)',
                     paddingTop: '1.25rem'
@@ -547,17 +540,17 @@ export default function JobMatchesPage() {
                     <Sparkles size={14} color="#a855f7" /> Run Deep AI Analysis
                   </Link>
 
-                  <div style={{ display: 'flex', gap: '0.65rem' }}>
+                  <div className="flex-wrap w-full-mobile" style={{ gap: '0.65rem' }}>
                     <Link
                       to={`/jobs/${job._id}`}
-                      className="btn btn-secondary"
+                      className="btn btn-secondary w-full-mobile"
                       style={{ fontSize: '0.85rem', padding: '0.5rem 1rem' }}
                     >
                       View Details
                     </Link>
                     <Link
                       to={`/jobs/${job._id}/apply`}
-                      className="btn btn-primary"
+                      className="btn btn-primary w-full-mobile"
                       style={{ fontSize: '0.85rem', padding: '0.5rem 1.25rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                     >
                       Apply Now <ArrowRight size={14} />
@@ -571,8 +564,8 @@ export default function JobMatchesPage() {
           {/* Pagination Controls */}
           {pagination.totalPages > 1 && (
             <div
+              className="flex-wrap"
               style={{
-                display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
                 gap: '0.75rem',

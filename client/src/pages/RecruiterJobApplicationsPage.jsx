@@ -194,7 +194,7 @@ export default function RecruiterJobApplicationsPage() {
   ];
 
   return (
-    <div className="container" style={{ maxWidth: '1050px', margin: '2.5rem auto', padding: '0 1.5rem' }}>
+    <div className="container container-lg page-shell">
       {/* Back Link */}
       <Link
         to="/recruiter/jobs"
@@ -212,26 +212,26 @@ export default function RecruiterJobApplicationsPage() {
       </Link>
 
       {/* Header Info */}
-      <div className="card card-glass" style={{ padding: '2rem', marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+      <div className="card card-glass card-pad" style={{ marginBottom: '2rem' }}>
+        <div className="flex-between-wrap" style={{ alignItems: 'flex-start' }}>
+          <div className="min-w-0" style={{ flex: '1 1 240px' }}>
+            <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
               <span className="badge badge-primary">Applicant Tracking</span>
               <span className="badge badge-cyan" style={{ textTransform: 'capitalize' }}>
                 Job Status: {jobInfo?.status || 'Active'}
               </span>
             </div>
-            <h1 style={{ fontSize: '1.85rem', marginBottom: '0.35rem' }}>
+            <h1 className="heading-dashboard wrap-anywhere" style={{ marginBottom: '0.35rem' }}>
               {jobInfo?.title || 'Applicant Review Board'}
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+            <p className="wrap-anywhere" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
               Company: <strong style={{ color: 'var(--text-primary)' }}>{jobInfo?.company?.name || 'Your Company'}</strong> • Total Applicants: <strong style={{ color: 'var(--accent-cyan)' }}>{meta.total}</strong>
             </p>
           </div>
 
           <Link
             to={`/recruiter/jobs/${jobId}/edit`}
-            className="btn btn-secondary"
+            className="btn btn-secondary w-full-mobile"
             style={{ fontSize: '0.85rem' }}
           >
             Edit Job
@@ -255,8 +255,8 @@ export default function RecruiterJobApplicationsPage() {
             gap: '0.75rem'
           }}
         >
-          <AlertCircle size={18} />
-          <span>{actionError}</span>
+          <AlertCircle size={18} style={{ flexShrink: 0 }} />
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{actionError}</span>
         </div>
       )}
 
@@ -275,8 +275,8 @@ export default function RecruiterJobApplicationsPage() {
             gap: '0.75rem'
           }}
         >
-          <AlertCircle size={18} />
-          <span>{error}</span>
+          <AlertCircle size={18} style={{ flexShrink: 0 }} />
+          <span className="wrap-anywhere" style={{ minWidth: 0 }}>{error}</span>
         </div>
       )}
 
@@ -300,12 +300,14 @@ export default function RecruiterJobApplicationsPage() {
             }}
             style={{
               padding: '0.45rem 0.95rem',
+              minHeight: 'var(--touch-target-min)',
               borderRadius: 'var(--radius-md)',
               border: 'none',
               cursor: 'pointer',
               fontWeight: 600,
               fontSize: '0.825rem',
               whiteSpace: 'nowrap',
+              flexShrink: 0,
               background: statusFilter === tab.val ? 'var(--grad-primary)' : 'transparent',
               color: statusFilter === tab.val ? '#ffffff' : 'var(--text-secondary)'
             }}
@@ -339,13 +341,13 @@ export default function RecruiterJobApplicationsPage() {
             return (
               <div
                 key={app._id}
-                className="card card-glass"
-                style={{ padding: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}
+                className="card card-glass card-pad flex-between-wrap"
+                style={{ gap: '1.25rem' }}
               >
                 {/* Left: Candidate Information */}
-                <div style={{ minWidth: '280px', flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                    <h3 style={{ fontSize: '1.25rem', margin: 0 }}>
+                <div className="min-w-0" style={{ flex: '1 1 240px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem 0.75rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
+                    <h3 className="wrap-anywhere" style={{ fontSize: '1.25rem', margin: 0 }}>
                       {candUser?.name || 'Candidate'}
                     </h3>
                     {app.resume && (
@@ -368,23 +370,23 @@ export default function RecruiterJobApplicationsPage() {
                     {getStatusBadge(app.status)}
                   </div>
 
-                  <p style={{ color: 'var(--primary-400)', fontSize: '0.9rem', fontWeight: 500, margin: '0 0 0.5rem' }}>
+                  <p className="wrap-anywhere" style={{ color: 'var(--primary-400)', fontSize: '0.9rem', fontWeight: 500, margin: '0 0 0.5rem' }}>
                     {cand?.headline || 'Candidate Applicant'}
                   </p>
 
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <Mail size={14} color="var(--text-muted)" />
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 1.25rem', color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
+                    <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
+                      <Mail size={14} color="var(--text-muted)" style={{ flexShrink: 0 }} />
                       {candUser?.email}
                     </span>
                     {cand?.location && (
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                        <MapPin size={14} color="var(--text-muted)" />
+                      <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
+                        <MapPin size={14} color="var(--text-muted)" style={{ flexShrink: 0 }} />
                         {cand.location}
                       </span>
                     )}
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <Clock size={14} color="var(--text-muted)" />
+                      <Clock size={14} color="var(--text-muted)" style={{ flexShrink: 0 }} />
                       Applied {new Date(app.appliedAt || app.createdAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -417,14 +419,14 @@ export default function RecruiterJobApplicationsPage() {
                 </div>
 
                 {/* Right: Status Change Dropdown + View Details */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', alignItems: 'flex-end', minWidth: '190px' }}>
+                <div className="w-full-mobile" style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', minWidth: 0 }}>
                   {/* Status Dropdown */}
                   {app.status === 'withdrawn' ? (
                     <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                       Withdrawn by Candidate
                     </span>
                   ) : (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.4rem' }}>
                       <label htmlFor={`status-${app._id}`} style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         Status:
                       </label>
@@ -434,13 +436,15 @@ export default function RecruiterJobApplicationsPage() {
                         disabled={updatingId === app._id}
                         onChange={(e) => handleStatusChange(app._id, e.target.value)}
                         style={{
-                          padding: '0.35rem 0.65rem',
+                          padding: '0.45rem 0.65rem',
+                          minHeight: 'var(--touch-target-min)',
                           borderRadius: 'var(--radius-sm)',
                           background: 'rgba(15, 23, 42, 0.8)',
                           border: '1px solid var(--glass-border)',
                           color: 'var(--text-primary)',
                           fontSize: '0.8rem',
-                          cursor: 'pointer'
+                          cursor: 'pointer',
+                          flex: '1 1 auto'
                         }}
                       >
                         <option value="applied">Applied</option>
@@ -459,7 +463,7 @@ export default function RecruiterJobApplicationsPage() {
                   {/* View Details Button */}
                   <button
                     onClick={() => setSelectedApplicant(app)}
-                    className="btn btn-secondary"
+                    className="btn btn-secondary w-full-mobile"
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.825rem', padding: '0.45rem 0.85rem' }}
                   >
                     <Eye size={14} /> Review Application
@@ -473,7 +477,7 @@ export default function RecruiterJobApplicationsPage() {
 
       {/* Pagination */}
       {meta.totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '2.5rem' }}>
+        <div className="flex-wrap" style={{ justifyContent: 'center', alignItems: 'center', gap: '0.75rem 1rem', marginTop: '2.5rem' }}>
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
@@ -511,39 +515,38 @@ export default function RecruiterJobApplicationsPage() {
             alignItems: 'center',
             justifyContent: 'center',
             zIndex: 100,
-            padding: '1.5rem'
+            padding: '0.75rem'
           }}
         >
           <div
-            className="card card-glass"
+            className="card card-glass card-pad-lg"
             style={{
               maxWidth: '680px',
               width: '100%',
-              maxHeight: '90vh',
+              maxHeight: '90dvh',
               overflowY: 'auto',
-              padding: '2.5rem',
               position: 'relative'
             }}
           >
             {/* Modal Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', margin: 0 }}>
+            <div className="flex-between-wrap" style={{ alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1.5rem' }}>
+              <div className="min-w-0" style={{ flex: '1 1 220px' }}>
+                <div className="flex-wrap" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                  <h2 className="wrap-anywhere" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.5rem)', margin: 0 }}>
                     {selectedApplicant.candidate?.user?.name || 'Applicant Details'}
                   </h2>
                   {getStatusBadge(selectedApplicant.status)}
                 </div>
-                <p style={{ color: 'var(--primary-400)', fontSize: '0.9rem', margin: '0 0 0.5rem' }}>
+                <p className="wrap-anywhere" style={{ color: 'var(--primary-400)', fontSize: '0.9rem', margin: '0 0 0.5rem' }}>
                   {selectedApplicant.candidate?.headline || 'Candidate'}
                 </p>
-                <div style={{ display: 'flex', gap: '1rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <Mail size={14} /> {selectedApplicant.candidate?.user?.email}
+                <div className="flex-wrap" style={{ gap: '0.45rem 1rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                  <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
+                    <Mail size={14} style={{ flexShrink: 0 }} /> {selectedApplicant.candidate?.user?.email}
                   </span>
                   {selectedApplicant.candidate?.location && (
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <MapPin size={14} /> {selectedApplicant.candidate.location}
+                    <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
+                      <MapPin size={14} style={{ flexShrink: 0 }} /> {selectedApplicant.candidate.location}
                     </span>
                   )}
                 </div>
@@ -551,8 +554,8 @@ export default function RecruiterJobApplicationsPage() {
 
               <button
                 onClick={() => setSelectedApplicant(null)}
-                className="btn btn-glass"
-                style={{ padding: '0.35rem 0.65rem', fontSize: '0.9rem' }}
+                className="btn btn-glass touch-target"
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.9rem', flexShrink: 0 }}
               >
                 ✕ Close
               </button>
@@ -560,34 +563,32 @@ export default function RecruiterJobApplicationsPage() {
 
             {/* Quick Status Bar */}
             <div
+              className="card-pad-sm flex-between-wrap"
               style={{
-                padding: '1rem 1.25rem',
                 borderRadius: 'var(--radius-md)',
                 background: 'rgba(15, 23, 42, 0.6)',
                 border: '1px solid var(--glass-border)',
-                marginBottom: '1.75rem',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
+                marginBottom: '1.5rem',
                 gap: '0.75rem'
               }}
             >
               <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 Application Stage:
               </span>
-              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <div className="w-full-mobile" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 <select
                   value={selectedApplicant.status}
                   disabled={selectedApplicant.status === 'withdrawn' || updatingId === selectedApplicant._id}
                   onChange={(e) => handleStatusChange(selectedApplicant._id, e.target.value)}
                   style={{
-                    padding: '0.35rem 0.75rem',
+                    padding: '0.45rem 0.75rem',
+                    minHeight: 'var(--touch-target-min)',
                     borderRadius: 'var(--radius-sm)',
                     background: 'rgba(9, 13, 22, 0.9)',
                     border: '1px solid var(--glass-border)',
                     color: 'var(--text-primary)',
-                    fontSize: '0.85rem'
+                    fontSize: '0.85rem',
+                    flex: '1 1 auto'
                   }}
                 >
                   <option value="applied">Applied</option>
@@ -604,27 +605,23 @@ export default function RecruiterJobApplicationsPage() {
             </div>
 
             {/* Attached Resume Section */}
-            <div style={{ marginBottom: '1.75rem' }}>
+            <div style={{ marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.65rem' }}>
                 <FileText size={17} color="var(--primary-400)" />
                 <h3 style={{ fontSize: '1.05rem', margin: 0 }}>Attached Resume</h3>
               </div>
               {selectedApplicant.resume ? (
                 <div
+                  className="card-pad-sm flex-between-wrap"
                   style={{
-                    padding: '1rem 1.25rem',
                     borderRadius: 'var(--radius-md)',
                     background: 'rgba(15, 23, 42, 0.5)',
                     border: '1px solid var(--glass-border)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem',
-                    flexWrap: 'wrap'
+                    gap: '1rem'
                   }}
                 >
-                  <div>
-                    <strong style={{ color: '#f8fafc', fontSize: '0.9rem', display: 'block' }}>
+                  <div className="min-w-0" style={{ flex: '1 1 180px' }}>
+                    <strong className="wrap-anywhere" style={{ color: '#f8fafc', fontSize: '0.9rem', display: 'block' }}>
                       {selectedApplicant.resume.originalFileName}
                     </strong>
                     <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
@@ -634,8 +631,8 @@ export default function RecruiterJobApplicationsPage() {
                   <button
                     onClick={() => handleDownloadResume(selectedApplicant.resume)}
                     disabled={downloadingResume}
-                    className="btn btn-secondary"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', padding: '0.4rem 0.8rem' }}
+                    className="btn btn-secondary w-full-mobile"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', padding: '0.45rem 0.85rem' }}
                   >
                     {downloadingResume ? (
                       <>
@@ -656,14 +653,14 @@ export default function RecruiterJobApplicationsPage() {
             </div>
 
             {/* Cover Letter Section */}
-            <div style={{ marginBottom: '1.75rem' }}>
+            <div style={{ marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.65rem' }}>
                 <FileText size={17} color="var(--primary-400)" />
                 <h3 style={{ fontSize: '1.05rem', margin: 0 }}>Cover Letter</h3>
               </div>
               <div
+                className="card-pad wrap-anywhere"
                 style={{
-                  padding: '1.25rem',
                   borderRadius: 'var(--radius-md)',
                   background: 'rgba(15, 23, 42, 0.5)',
                   border: '1px solid var(--glass-border)',
@@ -679,7 +676,7 @@ export default function RecruiterJobApplicationsPage() {
 
             {/* Candidate Skills */}
             {selectedApplicant.candidate?.skills && selectedApplicant.candidate.skills.length > 0 && (
-              <div style={{ marginBottom: '1.75rem' }}>
+              <div style={{ marginBottom: '1.5rem' }}>
                 <h3 style={{ fontSize: '1.05rem', marginBottom: '0.65rem' }}>Skills Matrix</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {selectedApplicant.candidate.skills.map((skill, idx) => (
@@ -703,9 +700,9 @@ export default function RecruiterJobApplicationsPage() {
 
             {/* Candidate Bio */}
             {selectedApplicant.candidate?.bio && (
-              <div style={{ marginBottom: '1.75rem' }}>
+              <div style={{ marginBottom: '1rem' }}>
                 <h3 style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>Candidate Bio</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
+                <p className="wrap-anywhere" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
                   {selectedApplicant.candidate.bio}
                 </p>
               </div>

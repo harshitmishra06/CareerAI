@@ -64,8 +64,8 @@ export default function JobDetailsPage() {
 
   if (error || !job) {
     return (
-      <div className="container" style={{ padding: '4rem 1.5rem', textAlign: 'center' }}>
-        <div className="card card-glass" style={{ maxWidth: '520px', margin: '0 auto', padding: '3rem 2rem' }}>
+      <div className="container page-shell" style={{ textAlign: 'center' }}>
+        <div className="card card-glass card-pad-lg" style={{ maxWidth: '520px', margin: '0 auto' }}>
           <AlertCircle size={44} color="var(--accent-rose)" style={{ margin: '0 auto 1rem' }} />
           <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>Job Posting Unavailable</h2>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1.75rem' }}>{error}</p>
@@ -78,7 +78,7 @@ export default function JobDetailsPage() {
   }
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1.5rem 5rem' }}>
+    <div className="container page-shell">
       {/* Back button */}
       <Link
         to="/jobs"
@@ -88,18 +88,18 @@ export default function JobDetailsPage() {
           gap: '0.5rem',
           color: 'var(--text-secondary)',
           fontSize: '0.9rem',
-          marginBottom: '2rem'
+          marginBottom: '1.75rem'
         }}
       >
         <ArrowLeft size={16} /> Back to Job Feed
       </Link>
 
       {/* Main Layout Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: '2.5rem', alignItems: 'start' }}>
+      <div className="grid-sidebar">
         {/* Left Column: Job Details */}
-        <div>
+        <div className="min-w-0">
           {/* Hero Header Card */}
-          <div className="card card-glass" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
+          <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
               <span className="badge badge-primary" style={{ textTransform: 'capitalize' }}>
                 {job.workMode}
@@ -112,45 +112,45 @@ export default function JobDetailsPage() {
               </span>
             </div>
 
-            <h1 style={{ fontSize: '2.25rem', marginBottom: '1rem', lineHeight: 1.25 }}>{job.title}</h1>
+            <h1 className="heading-dashboard wrap-anywhere" style={{ marginBottom: '1rem', lineHeight: 1.25 }}>{job.title}</h1>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', color: 'var(--text-secondary)', fontSize: '0.925rem' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Building2 size={16} color="var(--primary-400)" />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.925rem' }}>
+              <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Building2 size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                 <strong>{job.company?.name}</strong>
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <MapPin size={16} color="var(--primary-400)" />
+              <span className="wrap-anywhere" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <MapPin size={16} color="var(--primary-400)" style={{ flexShrink: 0 }} />
                 {job.location}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-emerald)' }}>
-                <DollarSign size={16} />
+                <DollarSign size={16} style={{ flexShrink: 0 }} />
                 <strong>{formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency)}</strong>
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Clock size={16} />
+                <Clock size={16} style={{ flexShrink: 0 }} />
                 Posted {job.publishedAt ? new Date(job.publishedAt).toLocaleDateString() : 'Recently'}
               </span>
             </div>
 
             {/* Quick Action Button in Header */}
-            <div style={{ marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid var(--glass-border)', display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--glass-border)', display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
               {job.status !== 'published' ? (
                 <span className="badge badge-rose" style={{ padding: '0.5rem 1rem' }}>
                   Position Closed
                 </span>
               ) : !isAuthenticated ? (
-                <Link to="/login" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.4rem' }}>
+                <Link to="/login" className="btn btn-primary w-full-mobile" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1.4rem' }}>
                   <Send size={15} /> Sign in to Apply
                 </Link>
               ) : user?.role === 'candidate' ? (
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Link to={`/jobs/${job._id}/apply`} className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.4rem' }}>
+                <div className="flex-wrap w-full-mobile" style={{ gap: '0.75rem' }}>
+                  <Link to={`/jobs/${job._id}/apply`} className="btn btn-primary w-full-mobile" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.4rem' }}>
                     <Send size={16} /> Apply Now
                   </Link>
                   <Link
                     to={`/resume-analysis?jobId=${job._id}`}
-                    className="btn btn-secondary"
+                    className="btn btn-secondary w-full-mobile"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -165,7 +165,7 @@ export default function JobDetailsPage() {
                   </Link>
                 </div>
               ) : (
-                <Link to={`/recruiter/jobs/${job._id}/applications`} className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem' }}>
+                <Link to={`/recruiter/jobs/${job._id}/applications`} className="btn btn-secondary w-full-mobile" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem' }}>
                   <Users size={16} /> View Applicants
                 </Link>
               )}
@@ -173,12 +173,12 @@ export default function JobDetailsPage() {
           </div>
 
           {/* Job Overview & Specifications */}
-          <div className="card card-glass" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
+          <div className="card card-glass card-pad-lg" style={{ marginBottom: '1.5rem' }}>
             <h3 style={{ fontSize: '1.35rem', marginBottom: '1.25rem', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.75rem' }}>
               Role Specifications
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
               <div>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>
                   Experience Required
@@ -245,6 +245,7 @@ export default function JobDetailsPage() {
             <div>
               <h4 style={{ fontSize: '1.05rem', marginBottom: '0.75rem' }}>Detailed Job Description</h4>
               <div
+                className="wrap-anywhere"
                 style={{
                   color: 'var(--text-primary)',
                   fontSize: '0.95rem',
@@ -259,18 +260,16 @@ export default function JobDetailsPage() {
 
           {/* Phase 7 AI Match Callout */}
           <div
-            className="card card-glass"
+            className="card card-glass card-pad flex-wrap"
             style={{
-              padding: '1.75rem',
               borderLeft: '4px solid #a855f7',
               background: 'rgba(124, 58, 237, 0.05)',
-              display: 'flex',
-              alignItems: 'center',
+              alignItems: 'flex-start',
               gap: '1rem'
             }}
           >
             <Sparkles size={28} color="#a855f7" style={{ flexShrink: 0 }} />
-            <div>
+            <div className="min-w-0" style={{ flex: '1 1 220px' }}>
               <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: '0.2rem' }}>
                 AI Resume Match Analyzer Active (Phase 7)
               </div>
@@ -282,9 +281,9 @@ export default function JobDetailsPage() {
         </div>
 
         {/* Right Column: Application Action + Company Profile Card */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'sticky', top: '90px' }}>
+        <div className="sticky-desktop min-w-0" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {/* Action Card */}
-          <div className="card card-glass" style={{ padding: '1.75rem' }}>
+          <div className="card card-glass card-pad">
             <h3 style={{ fontSize: '1.15rem', marginBottom: '0.5rem' }}>Ready to Apply?</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
               Submit your profile and tailored cover letter directly to the hiring team.
@@ -338,7 +337,7 @@ export default function JobDetailsPage() {
             )}
           </div>
 
-          <div className="card card-glass" style={{ padding: '2rem' }}>
+          <div className="card card-glass card-pad">
             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
               <div
                 style={{
@@ -356,10 +355,10 @@ export default function JobDetailsPage() {
               >
                 <Building2 size={32} />
               </div>
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}>
+              <h3 className="wrap-anywhere" style={{ fontSize: '1.25rem', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                 {job.company?.name}
                 {job.company?.isVerified && (
-                  <CheckCircle2 size={16} color="var(--accent-emerald)" title="Verified Company" />
+                  <CheckCircle2 size={16} color="var(--accent-emerald)" title="Verified Company" style={{ flexShrink: 0 }} />
                 )}
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{job.company?.industry || 'Enterprise'}</p>
@@ -367,25 +366,25 @@ export default function JobDetailsPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '1px solid var(--glass-border)', paddingTop: '1.25rem', fontSize: '0.875rem' }}>
               {job.company?.location && (
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div className="flex-between-wrap" style={{ gap: '0.5rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Location:</span>
-                  <strong style={{ color: 'var(--text-primary)' }}>{job.company.location}</strong>
+                  <strong className="wrap-anywhere" style={{ color: 'var(--text-primary)' }}>{job.company.location}</strong>
                 </div>
               )}
               {job.company?.companySize && (
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div className="flex-between-wrap" style={{ gap: '0.5rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Size:</span>
                   <strong style={{ color: 'var(--text-primary)' }}>{job.company.companySize} employees</strong>
                 </div>
               )}
               {job.company?.foundedYear && (
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div className="flex-between-wrap" style={{ gap: '0.5rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Founded:</span>
                   <strong style={{ color: 'var(--text-primary)' }}>{job.company.foundedYear}</strong>
                 </div>
               )}
               {job.company?.website && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="flex-between-wrap" style={{ gap: '0.5rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Website:</span>
                   <a
                     href={job.company.website.startsWith('http') ? job.company.website : `https://${job.company.website}`}
@@ -404,7 +403,7 @@ export default function JobDetailsPage() {
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.4rem' }}>
                   About Company
                 </span>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.5 }}>
+                <p className="wrap-anywhere" style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.5 }}>
                   {job.company.description}
                 </p>
               </div>
